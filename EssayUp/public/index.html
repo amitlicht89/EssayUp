@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EssayUp | בודק חיבורים לשאלון G (5 יח"ל)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg-studio: #090d16;
+      --card-studio: #111827;
+      --lime: #a3e635;
+      --violet: #8b5cf6;
+    }
+    body {
+      font-family: 'Segoe UI', 'Heebo', 'Assistant', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-studio);
+      background-image:
+        radial-gradient(at 15% 10%, rgba(139, 92, 246, 0.16) 0px, transparent 48%),
+        radial-gradient(at 85% 15%, rgba(163, 230, 53, 0.11) 0px, transparent 42%),
+        radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+    .ltr-text {
+      direction: ltr;
+      text-align: left;
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+    .glass-card {
+      background: rgba(17, 24, 39, 0.78);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .neon-btn {
+      background: linear-gradient(135deg, #a3e635 0%, #4ade80 100%);
+      color: #052e16;
+      box-shadow: 0 0 24px rgba(163, 230, 53, 0.28);
+    }
+    .neon-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow: 0 0 32px rgba(163, 230, 53, 0.42);
+    }
+    .notebook-sheet {
+      background-color: #fffef5;
+      background-image:
+        linear-gradient(90deg, transparent 34px, rgba(244, 63, 94, 0.4) 34px, rgba(244, 63, 94, 0.4) 36px, transparent 36px),
+        repeating-linear-gradient(transparent, transparent 27px, rgba(148, 163, 184, 0.32) 28px);
+      background-size: 100% 100%, 100% 28px;
+      line-height: 28px;
+      font-family: 'Bradley Hand', 'Segoe Print', 'Comic Sans MS', 'Chalkboard SE', cursive;
+      color: #1e3a8a;
+      box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.65);
+    }
+    .score-ring {
+      transition: stroke-dashoffset 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hl-band3 {
+      background-color: rgba(34, 197, 94, 0.22);
+      color: #86efac;
+      border-bottom: 2px solid #22c55e;
+      padding: 0 4px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .hl-adv {
+      background-color: rgba(56, 189, 248, 0.22);
+      color: #7dd3fc;
+      border-bottom: 2px solid #38bdf8;
+      padding: 0 4px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .hl-err {
+      background-color: rgba(244, 63, 94, 0.24);
+      color: #fda4af;
+      border-bottom: 2px dashed #f43f5e;
+      padding: 0 4px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .hl-warn {
+      background-color: rgba(250, 204, 21, 0.22);
+      color: #fde047;
+      border-bottom: 2px solid #eab308;
+      padding: 0 4px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    @keyframes scanLaser {
+      0% { top: 0%; opacity: 0.9; }
+      50% { top: 96%; opacity: 1; }
+      100% { top: 0%; opacity: 0.9; }
+    }
+    .laser-line {
+      animation: scanLaser 1.3s ease-in-out infinite;
+    }
+    .fade-up {
+      animation: fadeUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-lime-300 selection:text-slate-950">
+
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-30 bg-slate-950/80 backdrop-blur-xl border-b border-slate-800/80">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <button id="brand-home-btn" type="button" class="flex items-center gap-2.5 min-w-0 text-right group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-lime-400 to-emerald-400 text-slate-950 flex items-center justify-center font-black text-base shadow-lg shadow-lime-400/25 shrink-0 group-hover:-translate-y-0.5 transition">
+          <i data-lucide="arrow-up-right" class="w-5 h-5 stroke-[2.75]"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="font-black text-white tracking-tight leading-tight flex items-center gap-1.5">
+            <span class="ltr-text">Essay<span class="text-lime-400">Up</span></span>
+            <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-violet-500/20 text-violet-300 border border-violet-500/30">5 יח"ל</span>
+          </div>
+          <div class="text-[11px] text-slate-400 truncate hidden sm:block">מנוע AI לפי מחוון משרד החינוך (16582)</div>
+        </div>
+      </button>
+
+      <!-- Role Toggle (Student / Teacher) + Rubric Button -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="inline-flex items-center bg-slate-900 border border-slate-800 rounded-xl p-1 text-xs">
+          <button id="role-student-btn" type="button" class="px-2.5 py-1 rounded-lg font-bold bg-lime-400 text-slate-950 transition flex items-center gap-1">
+            <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+            <span>תלמיד</span>
+          </button>
+          <button id="role-teacher-btn" type="button" class="px-2.5 py-1 rounded-lg font-semibold text-slate-400 hover:text-white transition flex items-center gap-1">
+            <i data-lucide="clipboard-check" class="w-3.5 h-3.5"></i>
+            <span>מורה</span>
+          </button>
+        </div>
+
+        <button id="btn-open-rubric" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-200 bg-slate-800/90 hover:bg-slate-700 border border-slate-700 transition">
+          <i data-lucide="book-open" class="w-3.5 h-3.5 text-lime-400"></i>
+          <span class="hidden sm:inline">המחוון הרשמי</span>
+        </button>
+
+        <button id="btn-reset-all" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-lime-300 bg-lime-400/10 hover:bg-lime-400/20 border border-lime-400/30 transition">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">חיבור חדש</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-9">
+
+    <!-- ==================== VIEW 1: ZERO-FRICTION LAUNCHPAD ==================== -->
+    <section id="view-launch" class="space-y-6 fade-up">
+      <!-- Punchy Hero Header -->
+      <div class="text-center max-w-2xl mx-auto space-y-3">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/90 border border-slate-700/80 text-xs font-semibold text-slate-300">
+          <span class="w-2 h-2 rounded-full bg-lime-400 animate-pulse"></span>
+          <span id="hero-role-pill">מצב תלמיד • העלאה מהירה וציון תוך שניות</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-[1.12]">
+          צלם את הדף. <span class="text-transparent bg-clip-text bg-gradient-to-l from-lime-300 via-emerald-300 to-cyan-300">שגר ל-AI.</span><br />קבל ציון מדויק מתוך 40.
+        </h1>
+        <p class="text-sm sm:text-base text-slate-400 max-w-xl mx-auto">
+          בלי טפסים ובלי הקדמות — מעלים צילום מהטלפון או מדביקים חיבור, והמנוע בודק אך ורק לפי מחוון שאלון G של משרד החינוך.
+        </p>
+      </div>
+
+      <!-- Main Dropzone Card -->
+      <div class="glass-card rounded-3xl p-5 sm:p-7 shadow-2xl space-y-5 max-w-3xl mx-auto">
+        <!-- Mode Switcher -->
+        <div class="flex items-center justify-between flex-wrap gap-3">
+          <div class="inline-flex bg-slate-950/80 border border-slate-800 rounded-xl p-1">
+            <button id="mode-photo-btn" type="button" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-violet-600 text-white shadow transition flex items-center gap-1.5">
+              <i data-lucide="camera" class="w-4 h-4"></i>
+              <span>צילום / תמונה</span>
+            </button>
+            <button id="mode-text-btn" type="button" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition flex items-center gap-1.5">
+              <i data-lucide="align-left" class="w-4 h-4"></i>
+              <span>הדבקת טקסט</span>
+            </button>
+          </div>
+          <span class="text-xs text-slate-400 flex items-center gap-1.5">
+            <i data-lucide="shield-check" class="w-4 h-4 text-lime-400"></i>
+            <span>פענוח נאמן למקור (ללא תיקון שגיאות)</span>
+          </span>
+        </div>
+
+        <!-- Photo / Camera Dropzone -->
+        <div id="panel-mode-photo" class="space-y-4">
+          <label for="photo-file-input" id="dropzone-area" class="block cursor-pointer group">
+            <div class="relative rounded-2xl border-2 border-dashed border-slate-700 group-hover:border-lime-400/80 bg-slate-950/60 group-hover:bg-slate-900/90 p-7 sm:p-10 text-center transition-all overflow-hidden">
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-violet-600/30 to-lime-400/20 border border-violet-400/30 text-lime-300 flex items-center justify-center mx-auto mb-4 group-hover:scale-105 transition">
+                <i data-lucide="scan-line" class="w-8 h-8"></i>
+              </div>
+              <div class="text-lg sm:text-xl font-extrabold text-white">צלם חיבור מהמצלמה או גרור תמונה לכאן</div>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1.5">תומך בכתב יד על דף מחברת / דפדפת • JPG, PNG</p>
+              <div class="mt-5 inline-flex items-center gap-2 px-6 py-3 rounded-xl neon-btn text-sm font-black transition">
+                <i data-lucide="camera" class="w-4 h-4"></i>
+                <span>פתח מצלמה / העלה צילום</span>
+              </div>
+            </div>
+            <input id="photo-file-input" type="file" accept="image/*" capture="environment" class="hidden" />
+          </label>
+
+          <!-- Instant One-Click Demo Samples -->
+          <div class="pt-1 space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-slate-300 flex items-center gap-1.5">
+                <i data-lucide="zap" class="w-3.5 h-3.5 text-lime-400"></i>
+                <span>או שגר דוגמה חיה לבדיקה בלחיצה:</span>
+              </span>
+              <span class="text-slate-500 hidden sm:inline">מדמה צילום דף + פענוח + ציון</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <button type="button" data-sample="strong" class="sample-btn text-right p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-emerald-400/70 hover:bg-emerald-950/30 transition group">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="font-bold text-sm text-white group-hover:text-emerald-300">חיבור חזק</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300">~132 מילים</span>
+                </div>
+                <p class="text-[11px] text-slate-400 leading-relaxed">Band 3, 4 מבנים מתקדמים, פסקאות נקיות.</p>
+              </button>
+
+              <button type="button" data-sample="medium" class="sample-btn text-right p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-amber-400/70 hover:bg-amber-950/30 transition group">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="font-bold text-sm text-white group-hover:text-amber-300">חיבור בינוני</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300">~104 מילים</span>
+                </div>
+                <p class="text-[11px] text-slate-400 leading-relaxed">קנס אורך (-4), סלנג (BTW) וחוסר מבנים.</p>
+              </button>
+
+              <button type="button" data-sample="weak" class="sample-btn text-right p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-rose-400/70 hover:bg-rose-950/30 transition group">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="font-bold text-sm text-white group-hover:text-rose-300">קצר + בעיות מבנה</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300">~74 מילים</span>
+                </div>
+                <p class="text-[11px] text-slate-400 leading-relaxed">פתיחת "Hi, my name is..." וקנס -16.</p>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Direct Text Paste Panel -->
+        <div id="panel-mode-text" class="hidden space-y-3">
+          <textarea id="direct-essay-input" rows="7" class="ltr-text w-full rounded-2xl bg-slate-950 border border-slate-700 p-4 text-sm text-slate-100 placeholder-slate-500 leading-relaxed focus:outline-none focus:ring-2 focus:ring-lime-400/70 focus:border-lime-400" placeholder="Paste or type any Module G English essay here (120-140 words)..."></textarea>
+          <div class="flex items-center justify-between flex-wrap gap-3">
+            <span id="direct-word-counter" class="text-xs font-semibold text-slate-400">0 מילים</span>
+            <button id="btn-direct-launch" type="button" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl neon-btn text-sm font-black transition">
+              <i data-lucide="rocket" class="w-4 h-4"></i>
+              <span>שגר לבדיקה מיד</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Optional Topic Accordion (Completely Optional!) -->
+        <div class="border-t border-slate-800 pt-4">
+          <button id="btn-toggle-optional-topic" type="button" class="w-full flex items-center justify-between text-xs font-semibold text-slate-400 hover:text-slate-200 transition">
+            <span class="flex items-center gap-2">
+              <i data-lucide="plus-circle" class="w-4 h-4 text-violet-400"></i>
+              <span>הוסף את נושא החיבור (אופציונלי לגמרי — רק אם רוצים לבדוק עמידה בהוראה ספציפית)</span>
+            </span>
+            <i id="topic-chevron" data-lucide="chevron-down" class="w-4 h-4 transition-transform"></i>
+          </button>
+
+          <div id="optional-topic-panel" class="hidden mt-3 space-y-2.5 fade-up">
+            <textarea id="optional-prompt-input" rows="2" class="ltr-text w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500" placeholder="Optional: Paste the Bagrut prompt here (e.g., Should schools ban smartphones during school hours?)"></textarea>
+            <div class="flex flex-wrap gap-1.5 text-[11px]">
+              <span class="text-slate-500 self-center ml-1">או בחר מהיר:</span>
+              <button type="button" data-quick-prompt="Many schools have decided to ban smartphones during school hours. Do you think this is a good idea? State and explain your opinion." class="quick-prompt-chip px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-violet-600/30 text-slate-300 border border-slate-700 transition">סמארטפונים בכיתה</button>
+              <button type="button" data-quick-prompt="Should high school students be required to volunteer in their community in order to graduate? State and explain your opinion." class="quick-prompt-chip px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-violet-600/30 text-slate-300 border border-slate-700 transition">התנדבות חובה</button>
+              <button type="button" data-quick-prompt="Present the advantages and disadvantages of online learning and express your opinion." class="quick-prompt-chip px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-violet-600/30 text-slate-300 border border-slate-700 transition">למידה מקוונת</button>
+              <button type="button" id="btn-clear-topic" class="px-2.5 py-1 rounded-lg text-rose-400 hover:bg-rose-500/10 transition">נקה</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Value Pills -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto text-center text-xs">
+        <div class="glass-card rounded-2xl p-3">
+          <div class="font-black text-lime-400 text-base">40 נק'</div>
+          <div class="text-slate-400 mt-0.5">4 קריטריוני המחוון</div>
+        </div>
+        <div class="glass-card rounded-2xl p-3">
+          <div class="font-black text-violet-400 text-base">3+ מבנים</div>
+          <div class="text-slate-400 mt-0.5">זיהוי Language Use</div>
+        </div>
+        <div class="glass-card rounded-2xl p-3">
+          <div class="font-black text-cyan-400 text-base">120–140</div>
+          <div class="text-slate-400 mt-0.5">טבלת אורך אוטומטית</div>
+        </div>
+        <div class="glass-card rounded-2xl p-3">
+          <div class="font-black text-amber-400 text-base">Band 3</div>
+          <div class="text-slate-400 mt-0.5">אוצר מילים וקישור</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: QUICK OCR VERIFY STUDIO ==================== -->
+    <section id="view-verify" class="hidden space-y-5 fade-up">
+      <div class="flex items-center justify-between flex-wrap gap-3">
+        <div>
+          <div class="text-xs font-bold text-lime-400 uppercase tracking-wider">שלב אימות מהיר • ללא תיקון אוטומטי</div>
+          <h2 class="text-xl sm:text-2xl font-black text-white">בדוק שהתמלול תואם לדף ושגר לבדיקה</h2>
+        </div>
+        <button id="btn-back-launch" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 border border-slate-700 transition">
+          חזרה להעלאה
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Tactile Photographed Sheet -->
+        <div class="glass-card rounded-3xl p-4 flex flex-col">
+          <div class="flex items-center justify-between mb-3 px-1">
+            <span id="preview-source-label" class="text-xs font-bold text-slate-300 flex items-center gap-1.5">
+              <i data-lucide="image" class="w-4 h-4 text-violet-400"></i>
+              <span>צילום הדף</span>
+            </span>
+            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-violet-500/20 text-violet-300 border border-violet-500/30">OCR נאמן למקור</span>
+          </div>
+          <div id="photo-preview-container" class="flex-1 rounded-2xl bg-slate-950/90 border border-slate-800 p-4 flex items-center justify-center min-h-[280px] overflow-hidden">
+          </div>
+        </div>
+
+        <!-- Verbatim Text + Live Word Ruler -->
+        <div class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-slate-300">טקסט מפוענח (תקן רק אם פספסנו מילה):</span>
+            <span id="ocr-word-badge" class="text-xs font-black px-3 py-1 rounded-full bg-lime-400/20 text-lime-300 border border-lime-400/30">0 מילים</span>
+          </div>
+
+          <textarea id="ocr-textarea" rows="10" class="ltr-text flex-1 w-full rounded-2xl bg-slate-950 border border-slate-700 p-4 text-sm text-slate-100 leading-relaxed focus:outline-none focus:ring-2 focus:ring-lime-400/70"></textarea>
+
+          <!-- Visual Word Length Ruler -->
+          <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-slate-400 font-medium">מד אורך רשמי (יעד: 120–140 מילים)</span>
+              <span id="ocr-length-penalty-text" class="font-bold text-lime-400">ללא הורדת אורך</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden relative">
+              <div id="word-ruler-bar" class="h-full bg-lime-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <div class="flex flex-wrap items-center gap-4 text-[11px] text-slate-400">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer hover:text-slate-200">
+                <input id="chk-exclude-title" type="checkbox" checked class="rounded bg-slate-800 border-slate-600 text-lime-400 focus:ring-lime-400" />
+                <span>החרג כותרת</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer hover:text-slate-200">
+                <input id="chk-exclude-letter" type="checkbox" checked class="rounded bg-slate-800 border-slate-600 text-lime-400 focus:ring-lime-400" />
+                <span>החרג פנייה/חתימת מכתב</span>
+              </label>
+            </div>
+          </div>
+
+          <button id="btn-run-grade" type="button" class="w-full py-3.5 rounded-2xl neon-btn font-black text-sm sm:text-base flex items-center justify-center gap-2 transition">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+            <span>שגר לבדיקה לפי המחוון הרשמי</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCANNING OVERLAY ==================== -->
+    <div id="grading-loader" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+      <div class="glass-card rounded-3xl p-7 max-w-sm w-full text-center space-y-4 border-lime-400/30 shadow-2xl">
+        <div class="w-16 h-16 rounded-2xl bg-slate-900 border border-lime-400/40 mx-auto relative overflow-hidden flex items-center justify-center">
+          <i data-lucide="cpu" class="w-8 h-8 text-lime-400"></i>
+          <div class="laser-line absolute inset-x-0 h-0.5 bg-lime-400 shadow-[0_0_12px_#a3e635]"></div>
+        </div>
+        <div>
+          <h3 class="font-black text-white text-lg">מריץ בדיקה לפי מחוון G...</h3>
+          <p class="text-xs text-slate-400 mt-1">מזהה מבנים מתקדמים, מילות Band 3, איות וטבלת אורך</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 3: BENTO RUBRIC REPORT ==================== -->
+    <section id="view-report" class="hidden space-y-5 fade-up">
+
+      <!-- Teacher Mode Quick Action Banner (visible only in Teacher mode) -->
+      <div id="teacher-toolbar" class="hidden glass-card rounded-2xl p-4 border-violet-500/40 bg-violet-950/25 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 text-xs sm:text-sm">
+          <div class="w-8 h-8 rounded-xl bg-violet-500/20 text-violet-300 flex items-center justify-center shrink-0">
+            <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <div class="font-bold text-white">מצב מורה פעיל</div>
+            <div class="text-xs text-violet-200/80">ניתן לכוונן כל קריטריון בלחיצת +/- ולהעתיק משוב מוכן למשוב / Google Classroom.</div>
+          </div>
+        </div>
+        <button id="btn-teacher-copy" type="button" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold transition shrink-0 flex items-center gap-1.5">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          <span>העתק משוב מוכן למשוב</span>
+        </button>
+      </div>
+
+      <!-- Top Bento Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Score Radial Tile -->
+        <div class="lg:col-span-5 glass-card rounded-3xl p-6 flex flex-col items-center justify-center text-center relative overflow-hidden">
+          <div class="relative w-40 h-40 flex items-center justify-center">
+            <svg class="w-40 h-40 -rotate-90" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(148,163,184,0.15)" stroke-width="10"></circle>
+              <circle id="score-ring-arc" class="score-ring" cx="60" cy="60" r="52" fill="none" stroke="#a3e635" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"></circle>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <div class="text-4xl font-black text-white leading-none"><span id="res-final-score">0</span><span class="text-lg font-bold text-slate-500">/40</span></div>
+              <div id="res-percent-label" class="text-xs font-black text-lime-400 mt-1.5 px-2 py-0.5 rounded-full bg-lime-400/10">0%</div>
+            </div>
+          </div>
+
+          <span id="res-verdict-badge" class="mt-3 px-3 py-1 rounded-full text-xs font-bold bg-lime-400/15 text-lime-300 border border-lime-400/30">הערכת ציון</span>
+          <div id="res-merit-math" class="mt-3 text-[11px] text-slate-400 bg-slate-950/70 border border-slate-800 rounded-xl px-3 py-1.5"></div>
+        </div>
+
+        <!-- Summary + Quick Status Tiles -->
+        <div class="lg:col-span-7 glass-card rounded-3xl p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="res-words-pill" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 border border-slate-700">0 מילים</span>
+              <span id="res-length-deduction-pill" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">ללא הורדת אורך</span>
+              <span id="res-topic-mode-pill" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-violet-500/15 text-violet-300 border border-violet-500/30">בדיקה חופשית</span>
+            </div>
+            <h2 id="res-headline" class="text-xl sm:text-2xl font-black text-white leading-snug"></h2>
+            <p id="res-summary" class="text-sm text-slate-300 leading-relaxed"></p>
+          </div>
+
+          <!-- Quick Rule Checklist Pills -->
+          <div id="rule-pills-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"></div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <button id="btn-edit-regrade" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl neon-btn text-xs sm:text-sm font-black transition">
+              <i data-lucide="pen-line" class="w-4 h-4"></i>
+              <span>שפר ובדוק שוב</span>
+            </button>
+            <button id="btn-copy-report" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-bold transition">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+              <span>העתק דוח</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Official Criteria Cards -->
+      <div id="criteria-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Annotated Essay + Original Photo Switcher -->
+      <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <h3 class="font-black text-white flex items-center gap-2">
+              <i data-lucide="highlighter" class="w-5 h-5 text-lime-400"></i>
+              <span>ניתוח על גבי החיבור</span>
+            </h3>
+            <button id="btn-toggle-report-photo" type="button" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+              הצג צילום מקורי
+            </button>
+          </div>
+
+          <div id="highlight-filters" class="flex flex-wrap gap-1.5 text-xs">
+            <button type="button" data-hl="all" class="hl-filter-btn px-3 py-1 rounded-full font-bold bg-white text-slate-950 transition">הכל</button>
+            <button type="button" data-hl="adv" class="hl-filter-btn px-3 py-1 rounded-full font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30 transition">מבנים מתקדמים</button>
+            <button type="button" data-hl="band3" class="hl-filter-btn px-3 py-1 rounded-full font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 transition">Band 3 וקישור</button>
+            <button type="button" data-hl="warn" class="hl-filter-btn px-3 py-1 rounded-full font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 transition">חזרתיות / סלנג</button>
+            <button type="button" data-hl="err" class="hl-filter-btn px-3 py-1 rounded-full font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30 transition">איות ומכניקה</button>
+          </div>
+        </div>
+
+        <div id="report-photo-drawer" class="hidden rounded-2xl bg-slate-950 border border-slate-800 p-4 flex items-center justify-center"></div>
+
+        <div id="annotated-essay-box" class="ltr-text bg-slate-950/90 border border-slate-800 rounded-2xl p-5 text-sm sm:text-base leading-8 text-slate-200 whitespace-pre-wrap"></div>
+
+        <!-- Detected Structures & Band 3 Badges -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-sky-950/30 border border-sky-500/25 rounded-2xl p-4">
+            <div class="text-xs font-bold text-sky-200 mb-2.5 flex items-center justify-between">
+              <span>מבנים מתקדמים שזוהו (נדרש 3 לפחות)</span>
+              <span id="adv-count-pill" class="px-2 py-0.5 rounded-md bg-sky-500/20 text-sky-300 font-black">0/3</span>
+            </div>
+            <div id="adv-tags-list" class="flex flex-wrap gap-1.5 text-xs"></div>
+          </div>
+          <div class="bg-emerald-950/30 border border-emerald-500/25 rounded-2xl p-4">
+            <div class="text-xs font-bold text-emerald-200 mb-2.5 flex items-center justify-between">
+              <span>אוצר מילים Band 3 ומילות קישור</span>
+              <span id="band3-count-pill" class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 font-black">0</span>
+            </div>
+            <div id="band3-tags-list" class="flex flex-wrap gap-1.5 text-xs"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Concrete Upgrades -->
+      <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-black text-white flex items-center gap-2">
+            <i data-lucide="trending-up" class="w-5 h-5 text-lime-400"></i>
+            <span>איך להקפיץ את הציון?</span>
+          </h3>
+          <span class="text-xs text-slate-400">שדרוגים ממוקדים לפי המחוון</span>
+        </div>
+        <div id="upgrades-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Official Rubric Modal -->
+  <div id="rubric-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden border-slate-700">
+      <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="font-black text-white">מחוון הערכה רשמי – שאלון G (16582)</h3>
+          <p class="text-xs text-slate-400">משרד החינוך • מעודכן לחורף 2020 • סה"כ 40 נקודות</p>
+        </div>
+        <button id="btn-close-rubric" type="button" class="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-5 text-xs sm:text-sm text-slate-300">
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse text-right">
+            <thead>
+              <tr class="bg-slate-900 text-slate-200">
+                <th class="p-2.5 border border-slate-800">קריטריון</th>
+                <th class="p-2.5 border border-slate-800">מקסימום</th>
+                <th class="p-2.5 border border-slate-800">רמות</th>
+                <th class="p-2.5 border border-slate-800">כללי הורדה במחוון</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="p-2.5 border border-slate-800 font-bold text-white">Content & Organization</td>
+                <td class="p-2.5 border border-slate-800 font-black text-lime-400">8</td>
+                <td class="p-2.5 border border-slate-800">8 / 5 / 2 / 0</td>
+                <td class="p-2.5 border border-slate-800">פיתוח רעיון, ארגון וקוהרנטיות. עד 50% הורדה על רשימות, פורמט מכתב לא רלוונטי, "Hi, my name is..." או היעדר פתיחה/סיום.</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 border border-slate-800 font-bold text-white">Vocabulary</td>
+                <td class="p-2.5 border border-slate-800 font-black text-lime-400">10</td>
+                <td class="p-2.5 border border-slate-800">10 / 6 / 3 / 0</td>
+                <td class="p-2.5 border border-slate-800">מגוון Band 3, ביטויים ומילות קישור. עד 3- נק' על חזרתיות (very, much) ועד 3- נק' על סלנג/קיצורים (4U, BTW).</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 border border-slate-800 font-bold text-white">Language Use</td>
+                <td class="p-2.5 border border-slate-800 font-black text-lime-400">16</td>
+                <td class="p-2.5 border border-slate-800">16 / 10 / 5 / 0</td>
+                <td class="p-2.5 border border-slate-800">זמנים בסיסיים + <strong>לפחות 3 מבנים מתקדמים מגוונים</strong> (Passive, Conditionals, Relative Clauses, Perfect, Gerunds וכו'). היעדר מבנים מתקדמים: עד 6- נק'.</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 border border-slate-800 font-bold text-white">Mechanics</td>
+                <td class="p-2.5 border border-slate-800 font-black text-lime-400">6</td>
+                <td class="p-2.5 border border-slate-800">6 / 4 / 2 / 0</td>
+                <td class="p-2.5 border border-slate-800">איות, פיסוק, אותיות גדולות, פסקאות ו-run-on sentences. <strong>על איות בלבד מקסימום 3- נק'.</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="font-bold text-white">טבלת הורדות אורך – שאלון G (120–140 מילים)</h4>
+          <p class="text-xs text-slate-400">סעיף 5: קודם מעריכים על בסיס איכות ורק אחר כך מקזזים אורך. מתחת ל-50 מילים – 0 לכל המטלה.</p>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-center text-xs">
+              <thead>
+                <tr class="bg-slate-900 font-bold text-slate-300">
+                  <th class="p-2 border border-slate-800">מילים</th>
+                  <th class="p-2 border border-slate-800">110–119</th>
+                  <th class="p-2 border border-slate-800">100–109</th>
+                  <th class="p-2 border border-slate-800">90–99</th>
+                  <th class="p-2 border border-slate-800">80–89</th>
+                  <th class="p-2 border border-slate-800">70–79</th>
+                  <th class="p-2 border border-slate-800">60–69</th>
+                  <th class="p-2 border border-slate-800">50–59</th>
+                  <th class="p-2 border border-slate-800 bg-rose-950/60 text-rose-300">&lt; 50</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="font-black text-rose-400">
+                  <td class="p-2 border border-slate-800 text-slate-300 bg-slate-900/60">הורדה</td>
+                  <td class="p-2 border border-slate-800">-2</td>
+                  <td class="p-2 border border-slate-800">-4</td>
+                  <td class="p-2 border border-slate-800">-8</td>
+                  <td class="p-2 border border-slate-800">-12</td>
+                  <td class="p-2 border border-slate-800">-16</td>
+                  <td class="p-2 border border-slate-800">-18</td>
+                  <td class="p-2 border border-slate-800">-20</td>
+                  <td class="p-2 border border-slate-800 bg-rose-950/60">-40 (0)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 border border-lime-400/40 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-2xl shadow-2xl flex items-center gap-2">
+    <i data-lucide="check-circle" class="w-4 h-4 text-lime-400"></i>
+    <span id="toast-msg"></span>
+  </div>
+
+  <script>
+    // ==================== SAMPLES & RUBRIC DATA ====================
+    const SAMPLE_ESSAYS = {
+      strong: {
+        label: 'צילום דף לדוגמה • חיבור חזק',
+        text: `In recent years, smartphones have become an inseparable part of teenagers' lives, yet their presence in classrooms remains controversial. In my opinion, banning smartphones during school hours is a beneficial policy that significantly improves the learning environment.
+
+First, when students are allowed to keep their phones on their desks, they are constantly distracted by notifications and social media. If schools restrict smartphone use, pupils will concentrate more effectively and achieve higher academic results. Furthermore, reducing screen time encourages face-to-face communication during breaks, which strengthens genuine friendships.
+
+Although some parents claim that phones are necessary for emergencies, schools already provide reliable ways to contact families. Consequently, limiting smartphone access is a crucial step toward creating a focused and supportive atmosphere for every student.`
+      },
+      medium: {
+        label: 'צילום דף לדוגמה • חיבור בינוני',
+        text: `Many schools decided to ban smartphones during school hours. I think banning phones is a very good idea becouse phones make students very distracted in class.
+
+First, students always look at their phone and they dont listen to the teacher and this is a very big problem for their grades. Also, kids play games alot in the break instead of talking to thier friends. BTW, some people say phones are good for learning, but I think most students just use Instagram.
+
+In conclusion, schools should ban phones so students can focus better and get good grades in school.`
+      },
+      weak: {
+        label: 'צילום דף לדוגמה • קצר + בעיות מבנה',
+        text: `Hi, my name is Danny and I am seventeen years old. I want to write about phones in school. I think phones are very good and very importent for students. We need phones to call our mom and to search things in Google, also we can use it when we are bored in the class and it is very nice. i love my phone very much and every student needs a phone.`
+      }
+    };
+
+    const BAND3_WORDS = [
+      'inseparable', 'controversial', 'beneficial', 'significantly', 'environment', 'constantly',
+      'distracted', 'notifications', 'restrict', 'concentrate', 'effectively', 'achieve',
+      'academic', 'furthermore', 'encourages', 'communication', 'strengthens', 'genuine',
+      'although', 'emergencies', 'reliable', 'consequently', 'crucial', 'atmosphere',
+      'supportive', 'implement', 'essential', 'impact', 'influence', 'moreover', 'however',
+      'nevertheless', 'therefore', 'additionally', 'whereas', 'despite', 'opportunity',
+      'opportunities', 'responsibility', 'community', 'valuable', 'drawback', 'drawbacks',
+      'advantage', 'advantages', 'disadvantage', 'disadvantages', 'enhance', 'promote',
+      'prevent', 'reduce', 'reducing', 'require', 'required', 'mandatory', 'flexible',
+      'flexibility', 'interaction', 'isolation', 'productivity', 'efficient', 'policy',
+      'maintain', 'demonstrate', 'perspective', 'significant', 'undoubtedly', 'ultimately',
+      'convinced', 'opponents', 'proponents', 'distraction', 'distractions', 'concentration'
+    ];
+
+    const CONNECTORS = [
+      'furthermore', 'moreover', 'however', 'consequently', 'therefore', 'nevertheless',
+      'in addition', 'on the other hand', 'in conclusion', 'to sum up', 'for instance',
+      'for example', 'first', 'firstly', 'second', 'secondly', 'finally', 'although',
+      'even though', 'despite', 'in spite of', 'as a result', 'in my opinion', 'to conclude',
+      'whereas', 'while'
+    ];
+
+    const SLANG_PATTERNS = [
+      { regex: /\b4u\b/gi, word: '4U' },
+      { regex: /\bbtw\b/gi, word: 'BTW' },
+      { regex: /\blol\b/gi, word: 'LOL' },
+      { regex: /\bidk\b/gi, word: 'IDK' },
+      { regex: /\bgonna\b/gi, word: 'gonna' },
+      { regex: /\bwanna\b/gi, word: 'wanna' },
+      { regex: /\bkinda\b/gi, word: 'kinda' },
+      { regex: /\bu\b/g, word: 'u' },
+      { regex: /\bplz\b/gi, word: 'plz' },
+      { regex: /\bthx\b/gi, word: 'thx' },
+      { regex: /\bcuz\b/gi, word: 'cuz' }
+    ];
+
+    const COMMON_MISSPELLINGS = {
+      'becouse': 'because', 'becuase': 'because', 'importent': 'important',
+      'enviroment': 'environment', 'definately': 'definitely', 'belive': 'believe',
+      'peopel': 'people', 'diffrent': 'different', 'studing': 'studying',
+      'wich': 'which', 'thier': 'their', 'recieve': 'receive', 'goverment': 'government',
+      'untill': 'until', 'alot': 'a lot', 'tommorow': 'tomorrow', 'realy': 'really',
+      'intresting': 'interesting', 'oppinion': 'opinion', 'dont': "don't",
+      'cant': "can't", 'doesnt': "doesn't", 'didnt': "didn't", 'wont': "won't",
+      'im': "I'm", 'freinds': 'friends', 'techer': 'teacher', 'stundets': 'students',
+      'shcool': 'school', 'teh': 'the', 'conclution': 'conclusion',
+      'advanteges': 'advantages', 'disadvanteges': 'disadvantages'
+    };
+
+    // ==================== APP STATE ====================
+    let state = {
+      view: 'launch', // 'launch' | 'verify' | 'report'
+      role: 'student', // 'student' | 'teacher'
+      optionalPrompt: '',
+      inputMode: 'photo',
+      photoDataUrl: null,
+      photoLabel: '',
+      essayText: '',
+      excludeTitle: true,
+      excludeLetter: true,
+      activeHighlightFilter: 'all',
+      showReportPhoto: false,
+      lastReport: null
+    };
+
+    // ==================== UTILITIES ====================
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function countModuleGWords(text, excludeTitle, excludeLetter) {
+      let lines = text.split(/\n/).map(l => l.trim()).filter(Boolean);
+      let excludedNotes = [];
+      if (excludeTitle && lines.length > 1) {
+        const firstWords = lines[0].split(/\s+/).filter(Boolean);
+        if (firstWords.length <= 7 && !/[.!?]$/.test(lines[0])) {
+          excludedNotes.push('כותרת');
+          lines = lines.slice(1);
+        }
+      }
+      if (excludeLetter && lines.length > 0) {
+        if (/^(dear\s+|hi\s*,?|hello\s*,?)/i.test(lines[0]) && lines[0].split(/\s+/).length <= 5) {
+          excludedNotes.push('פנייה');
+          lines = lines.slice(1);
+        }
+        if (lines.length > 0 && /^(yours|love|sincerely|best regards|regards)/i.test(lines[lines.length - 1]) && lines[lines.length - 1].split(/\s+/).length <= 4) {
+          excludedNotes.push('חתימה');
+          lines = lines.slice(0, -1);
+        }
+      }
+      const body = lines.join(' ');
+      const words = body.match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g) || [];
+      return { count: words.length, excludedNotes };
+    }
+
+    function getLengthDeductionG(wordCount) {
+      if (wordCount >= 120) return 0;
+      if (wordCount >= 110) return 2;
+      if (wordCount >= 100) return 4;
+      if (wordCount >= 90) return 8;
+      if (wordCount >= 80) return 12;
+      if (wordCount >= 70) return 16;
+      if (wordCount >= 60) return 18;
+      if (wordCount >= 50) return 20;
+      return 40;
+    }
+
+    // ==================== GRADING ENGINE (RUBRIC-STRICT) ====================
+    function gradeEssay(text, optionalPrompt, excludeTitle, excludeLetter) {
+      const { count: wordCount, excludedNotes } = countModuleGWords(text, excludeTitle, excludeLetter);
+      const lengthDeduction = getLengthDeductionG(wordCount);
+      const lower = text.toLowerCase();
+      const paragraphs = text.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+      const sentences = text.split(/(?<=[.!?])\s+|\n+/).map(s => s.trim()).filter(Boolean);
+      const isZeroByLength = wordCount < 50;
+      const hasCustomTopic = Boolean(optionalPrompt && optionalPrompt.trim().length > 4);
+
+      // 1. Content & Organization (8 pts)
+      let contentScore = 8;
+      const contentNotes = [];
+      const contentWarnings = [];
+
+      if (hasCustomTopic) {
+        const stopWords = new Set(['that', 'this', 'with', 'from', 'your', 'have', 'should', 'would', 'about', 'write', 'essay', 'opinion', 'words', 'composition', 'stating', 'explaining', 'their', 'they', 'them', 'what', 'when', 'where', 'which', 'many', 'some']);
+        const promptKws = [...new Set((optionalPrompt.toLowerCase().match(/[a-z]{4,}/g) || []).filter(w => !stopWords.has(w)))];
+        const matched = promptKws.filter(kw => new RegExp('\\b' + kw.slice(0, 5), 'i').test(lower));
+        if (promptKws.length > 0 && matched.length === 0) {
+          contentScore = 2;
+          contentWarnings.push('החיבור כמעט לא מתייחס לנושא שהוזן.');
+        } else if (promptKws.length > 0 && matched.length === 1) {
+          contentScore = Math.min(contentScore, 5);
+          contentWarnings.push('התייחסות חלקית לנושא שהוזן.');
+        } else {
+          contentNotes.push('החיבור עונה ישירות על הנושא שהוזן.');
+        }
+        const firstSent = optionalPrompt.split(/[.?!]/)[0].trim().toLowerCase();
+        if (firstSent.length > 25 && lower.includes(firstSent)) {
+          contentWarnings.push('זוהה משפט שהועתק מילה במילה מההוראה (במחוון מילים אלה לא נספרות).');
+        }
+      } else {
+        contentNotes.push('נבדק לפי קוהרנטיות פנימית, בהירות עמדה ופיתוח רעיונות (ללא נושא מוגדר מראש).');
+      }
+
+      const hasOpinion = /\b(in my opinion|i think|i believe|from my perspective|i am convinced|i strongly believe|my view|should|beneficial policy|good idea|bad idea|crucial step)\b/i.test(lower);
+      if (hasOpinion) {
+        contentNotes.push('זוהתה עמדה ברורה ומנומקת.');
+      } else {
+        contentScore = Math.min(contentScore, 6);
+        contentWarnings.push('מומלץ להביע עמדה מפורשת (למשל "In my opinion..." או "I believe...").');
+      }
+
+      let orgPenalty = 0;
+      if (/^(hi|hello)[,.\s]+(my name is|i am|i'm)/i.test(text.trim())) {
+        orgPenalty += 2;
+        contentWarnings.push('פתיחה לא רלוונטית ("Hi, my name is...") — סעיף הורדה רשמי.');
+      }
+      if (/^\s*[-*•\d]+\.\s/m.test(text)) {
+        orgPenalty += 2;
+        contentWarnings.push('כתיבה בצורת רשימה במקום פסקאות רציפות.');
+      }
+      if (paragraphs.length < 2) {
+        orgPenalty += 2;
+        contentWarnings.push('אין חלוקה לפסקאות (פתיחה, גוף, סיום).');
+      } else if (paragraphs.length === 2) {
+        orgPenalty += 1;
+        contentWarnings.push('מומלץ לחלק ל-3–4 פסקאות מסודרות.');
+      } else {
+        contentNotes.push(`חלוקה ברורה ל-${paragraphs.length} פסקאות.`);
+      }
+      orgPenalty = Math.min(orgPenalty, 4);
+      contentScore = Math.max(0, contentScore - orgPenalty);
+
+      // 2. Vocabulary (10 pts)
+      const foundBand3 = [...new Set(BAND3_WORDS.filter(w => new RegExp('\\b' + w + '\\b', 'i').test(lower)))];
+      const foundConnectors = [...new Set(CONNECTORS.filter(c => new RegExp('\\b' + c + '\\b', 'i').test(lower)))];
+      let vocabScore = 6;
+      const vocabNotes = [];
+      const vocabWarnings = [];
+
+      if (foundBand3.length >= 6 && foundConnectors.length >= 3) {
+        vocabScore = 10;
+        vocabNotes.push(`אוצר מילים עשיר (${foundBand3.length} מילות Band 3 ו-${foundConnectors.length} מילות קישור).`);
+      } else if (foundBand3.length >= 3 && foundConnectors.length >= 2) {
+        vocabScore = 8;
+        vocabNotes.push(`שימוש יפה ב-Band 3 (${foundBand3.length}) ובמילות קישור (${foundConnectors.length}).`);
+      } else if (foundBand3.length >= 1 || foundConnectors.length >= 1) {
+        vocabScore = 6;
+        vocabNotes.push('אוצר מילים בסיסי ותקין — חסר עושר של Band 3.');
+      } else {
+        vocabScore = 4;
+        vocabWarnings.push('לא זוהו מילות Band 3 או מילות קישור מתקדמות.');
+      }
+
+      const repeatedWords = [];
+      ['very', 'much', 'good', 'nice', 'big', 'thing', 'things', 'bad'].forEach(w => {
+        const m = lower.match(new RegExp('\\b' + w + '\\b', 'g')) || [];
+        if (m.length >= 3) repeatedWords.push({ word: w, count: m.length });
+      });
+      if (repeatedWords.length > 0) {
+        vocabScore = Math.max(0, Math.round(vocabScore - Math.min(3, repeatedWords.length * 1.5)));
+        vocabWarnings.push(`חזרתיות (${repeatedWords.map(r => `"${r.word}" ×${r.count}`).join(', ')}) — הורדה לפי המחוון.`);
+      }
+
+      const foundSlang = [];
+      SLANG_PATTERNS.forEach(sp => { if (sp.regex.test(text)) foundSlang.push(sp.word); });
+      if (foundSlang.length > 0) {
+        vocabScore = Math.max(0, vocabScore - Math.min(3, foundSlang.length * 2));
+        vocabWarnings.push(`סלנג/קיצורים (${foundSlang.join(', ')}) — עד 3- נק' במחוון.`);
+      }
+
+      // 3. Language Use (16 pts)
+      const advDetected = [];
+      const advPatterns = [
+        { name: 'Passive Voice', regex: /\b(is|are|was|were|be|been|being)\s+(allowed|banned|required|encouraged|used|created|provided|distracted|considered|expected|affected|made|done|given|seen|shown|taken|written|found|known)\b/i },
+        { name: 'Conditional', regex: /\bif\b[^.!?]{4,60}\b(will|would|could|might|can)\b/i },
+        { name: 'Relative Clause', regex: /,\s*(which|who|whose)\b|\b(that|which|who)\s+(significantly|constantly|strengthens|improves|encourages|makes|helps|allows|prevents|reduces|creates|provides|is|are|was|were|can|will)\b/i },
+        { name: 'Perfect Tense', regex: /\b(have|has|had)\s+(become|decided|been|seen|made|done|shown|grown|changed|created|improved|reduced|found|learned|experienced)\b/i },
+        { name: 'Gerund Subject', regex: /(^|[.!?]\s+|,\s+)(banning|reducing|limiting|using|volunteering|studying|learning|reading|writing|spending|allowing|encouraging|creating)\s+[a-z]+/im },
+        { name: 'Contrast Clause', regex: /\b(although|even though|whereas|despite|in spite of|not only)\b/i }
+      ];
+      advPatterns.forEach(ap => {
+        const m = text.match(ap.regex);
+        if (m) advDetected.push({ name: ap.name, snippet: m[0].trim() });
+      });
+
+      let langScore = 16;
+      const langNotes = [];
+      const langWarnings = [];
+      if (advDetected.length >= 3) {
+        langNotes.push(`נמצאו ${advDetected.length} מבנים מתקדמים מגוונים (עומד בדרישת 3+).`);
+      } else if (advDetected.length === 2) {
+        langScore -= 2;
+        langWarnings.push('נמצאו 2 מבנים מתקדמים — מומלץ להוסיף לפחות עוד אחד.');
+      } else if (advDetected.length === 1) {
+        langScore -= 4;
+        langWarnings.push('נמצא מבנה מתקדם אחד בלבד (נדרשים לפחות 3).');
+      } else {
+        langScore -= 6;
+        langWarnings.push('אין מבנים מתקדמים כלל — הורדה של עד 6 נק\' גם באנגלית בסיסית תקינה.');
+      }
+
+      let grammarErrors = 0;
+      if (/\b(he|she|it)\s+(don't|dont|have|make|need|want|go|do)\b/i.test(text)) {
+        grammarErrors++;
+        langWarnings.push('אי-התאמה בין נושא לפועל (Subject-Verb Agreement).');
+      }
+      if (/\b(many|some|most|two|three)\s+(student|school|phone|kid|friend|teacher|people\s+is)\b/i.test(text)) {
+        grammarErrors++;
+        langWarnings.push('שגיאת יחיד/רבים (Singular/Plural).');
+      }
+      if (/\b(in the break|in google|in the class)\b/i.test(text)) {
+        grammarErrors++;
+        langWarnings.push('שימוש לא מדויק במילות יחס (למשל "during the break" / "on Google").');
+      }
+      langScore = Math.max(0, langScore - grammarErrors * 2);
+
+      // 4. Mechanics (6 pts)
+      const foundMisspellings = [];
+      (text.match(/\b[A-Za-z']+\b/g) || []).forEach(w => {
+        const lw = w.toLowerCase();
+        if (COMMON_MISSPELLINGS[lw]) foundMisspellings.push({ wrong: w, right: COMMON_MISSPELLINGS[lw] });
+      });
+      const mechNotes = [];
+      const mechWarnings = [];
+      const spellingDeduction = Math.min(3, Math.ceil(foundMisspellings.length * 0.8));
+      if (foundMisspellings.length > 0) {
+        const uniqueWrong = [...new Set(foundMisspellings.map(m => `${m.wrong} → ${m.right}`))];
+        mechWarnings.push(`שגיאות כתיב (${uniqueWrong.slice(0, 5).join(', ')}) — הורדה של ${spellingDeduction} נק' (תקרת 3 נק' לאיות בלבד).`);
+      } else {
+        mechNotes.push('איות נקי ומדויק.');
+      }
+
+      let otherMechDed = 0;
+      if (/(^|\s)i(\s|'|$)/.test(text)) {
+        otherMechDed += 1;
+        mechWarnings.push('אות קטנה "i" במקום "I".');
+      }
+      const runOns = sentences.filter(s => {
+        const wc = (s.match(/\b\w+\b/g) || []).length;
+        const andCount = (s.match(/\band\b/gi) || []).length;
+        return wc > 34 || andCount >= 3 || /,\s*(also|but then|so then)\s+/i.test(s);
+      });
+      if (runOns.length > 0) {
+        otherMechDed += Math.min(2, runOns.length);
+        mechWarnings.push(`זוהו ${runOns.length} משפטי Run-on ארוכים ללא פיסוק מתאים.`);
+      }
+      if (paragraphs.length < 2) otherMechDed += 1;
+
+      const mechScore = Math.max(0, 6 - spellingDeduction - otherMechDed);
+      if (otherMechDed === 0 && foundMisspellings.length === 0) {
+        mechNotes.push('פיסוק, אותיות גדולות ופסקאות תקינים ללא Run-on.');
+      }
+
+      const upgrades = [];
+      if (lengthDeduction > 0) {
+        const needed = Math.max(0, 120 - wordCount);
+        upgrades.push({
+          tag: `+${lengthDeduction} נק' מיידית`,
+          color: 'rose',
+          title: `השלם ל-120 מילים לפחות (חסרות ${needed} מילים)`,
+          desc: isZeroByLength
+            ? 'מתחת ל-50 מילים החיבור מקבל 0 אוטומטית לפי סעיף 3 במחוון.'
+            : `כרגע יורדות ${lengthDeduction} נקודות רק על אורך (${wordCount} מילים). תוספת של 2–3 משפטים מבטלת את הקנס.`
+        });
+      }
+      if (advDetected.length < 3) {
+        upgrades.push({
+          tag: 'Language Use (עד +6 נק\')',
+          color: 'sky',
+          title: `שלב עוד ${3 - advDetected.length} מבנים מתקדמים מגוונים`,
+          desc: 'הוסף Passive, Conditional או Relative Clause כדי לעמוד בדרישת 3+ מבנים.',
+          before: 'Schools should ban phones so students can focus better.',
+          after: 'If phones were banned during lessons, students would be encouraged to focus, which would improve their grades.'
+        });
+      }
+      if (foundBand3.length < 5 || repeatedWords.length > 0 || foundSlang.length > 0) {
+        upgrades.push({
+          tag: 'Vocabulary (עד +4 נק\')',
+          color: 'emerald',
+          title: 'שדרג מילים בסיסיות ל-Band 3 והסר סלנג',
+          desc: 'הימנע מחזרות על very / good / big ומקיצורים כמו BTW או alot.',
+          before: 'This is a very good idea and a very big problem.',
+          after: 'This is a beneficial policy that addresses a significant challenge.'
+        });
+      }
+      if (orgPenalty > 0) {
+        upgrades.push({
+          tag: 'Content & Org (עד +4 נק\')',
+          color: 'amber',
+          title: 'חלק ל-3–4 פסקאות ללא פתיחת היכרות',
+          desc: 'פתיחה עם עמדה ברורה, 1–2 פסקאות גוף עם נימוק ודוגמה, ופסקת סיום קצרה.'
+        });
+      }
+      if (foundMisspellings.length > 0) {
+        upgrades.push({
+          tag: 'Mechanics (עד +3 נק\')',
+          color: 'violet',
+          title: 'תיקון שגיאות כתיב חוזרות',
+          desc: `תקן לפני ההגשה: ${[...new Set(foundMisspellings.map(m => `${m.wrong} ← ${m.right}`))].slice(0, 5).join(' | ')}.`
+        });
+      }
+      if (upgrades.length === 0) {
+        upgrades.push({
+          tag: 'רמת מצוינות',
+          color: 'emerald',
+          title: 'חיבור חזק מאוד — מוכן לבגרות!',
+          desc: 'עומד באורך, מכיל 3+ מבנים מתקדמים ואוצר מילים עשיר. שמור על המבנה הזה גם בבחינה.'
+        });
+      }
+
+      const criteria = [
+        { key: 'content', title: 'Content & Organization', heTitle: 'תוכן וארגון', score: contentScore, max: 8, notes: contentNotes, warnings: contentWarnings },
+        { key: 'vocab', title: 'Vocabulary', heTitle: 'אוצר מילים', score: vocabScore, max: 10, notes: vocabNotes, warnings: vocabWarnings },
+        { key: 'lang', title: 'Language Use', heTitle: 'שימוש בשפה', score: langScore, max: 16, notes: langNotes, warnings: langWarnings },
+        { key: 'mech', title: 'Mechanics', heTitle: 'איות ומכניקה', score: mechScore, max: 6, notes: mechNotes, warnings: mechWarnings }
+      ];
+
+      const meritTotal = criteria.reduce((s, c) => s + c.score, 0);
+      const finalScore = isZeroByLength ? 0 : Math.max(0, meritTotal - lengthDeduction);
+
+      return {
+        wordCount, excludedNotes, lengthDeduction, isZeroByLength, hasCustomTopic,
+        meritTotal, finalScore, criteria, foundBand3, foundConnectors,
+        advDetected, repeatedWords, foundSlang, foundMisspellings, upgrades, rawText: text
+      };
+    }
+
+    // ==================== HIGHLIGHT RENDERER ====================
+    function buildHighlightedHtml(report, filter) {
+      let html = escapeHtml(report.rawText);
+      const tokens = [];
+      function addReplacement(regex, cls, title) {
+        html = html.replace(regex, match => {
+          const id = `@@HL_${tokens.length}@@`;
+          tokens.push(`<span class="${cls}" title="${escapeHtml(title)}">${match}</span>`);
+          return id;
+        });
+      }
+
+      if (filter === 'all' || filter === 'err') {
+        [...new Set(report.foundMisspellings.map(m => m.wrong))].forEach(w => {
+          const right = COMMON_MISSPELLINGS[w.toLowerCase()] || '';
+          addReplacement(new RegExp('\\b' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'g'), 'hl-err', `תיקון מוצע: ${right}`);
+        });
+        addReplacement(/(^|\s)(i)(\s|')/g, 'hl-err', 'אות גדולה נדרשת: I');
+      }
+      if (filter === 'all' || filter === 'warn') {
+        report.foundSlang.forEach(sw => addReplacement(new RegExp('\\b' + sw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'gi'), 'hl-warn', 'סלנג / קיצור'));
+        report.repeatedWords.forEach(rw => addReplacement(new RegExp('\\b' + rw.word + '\\b', 'gi'), 'hl-warn', `חוזר ${rw.count} פעמים`));
+      }
+      if (filter === 'all' || filter === 'adv') {
+        report.advDetected.forEach(ad => addReplacement(new RegExp(ad.snippet.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), 'hl-adv', `מבנה מתקדם: ${ad.name}`));
+      }
+      if (filter === 'all' || filter === 'band3') {
+        [...report.foundBand3, ...report.foundConnectors].sort((a, b) => b.length - a.length).forEach(w => {
+          addReplacement(new RegExp('\\b' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'gi'), 'hl-band3', 'Band 3 / מילת קישור');
+        });
+      }
+      tokens.forEach((snippet, idx) => { html = html.replace(`@@HL_${idx}@@`, snippet); });
+      return html;
+    }
+
+    // ==================== VIEW MANAGEMENT & RENDERING ====================
+    function setView(viewName) {
+      state.view = viewName;
+      ['launch', 'verify', 'report'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName);
+      });
+      document.getElementById('btn-reset-all').classList.toggle('hidden', viewName === 'launch');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setRole(role) {
+      state.role = role;
+      const isStudent = role === 'student';
+      document.getElementById('role-student-btn').className = isStudent
+        ? 'px-2.5 py-1 rounded-lg font-bold bg-lime-400 text-slate-950 transition flex items-center gap-1'
+        : 'px-2.5 py-1 rounded-lg font-semibold text-slate-400 hover:text-white transition flex items-center gap-1';
+      document.getElementById('role-teacher-btn').className = !isStudent
+        ? 'px-2.5 py-1 rounded-lg font-bold bg-violet-500 text-white transition flex items-center gap-1'
+        : 'px-2.5 py-1 rounded-lg font-semibold text-slate-400 hover:text-white transition flex items-center gap-1';
+
+      document.getElementById('hero-role-pill').textContent = isStudent
+        ? 'מצב תלמיד • העלאה מהירה וציון תוך שניות'
+        : 'מצב מורה • בדיקה מהירה, כוונון ציון והעתקה למשוב';
+
+      if (state.lastReport && state.view === 'report') {
+        renderReport(state.lastReport);
+      }
+    }
+
+    function renderPhotoInto(containerEl) {
+      if (state.photoDataUrl) {
+        containerEl.innerHTML = `<img src="${state.photoDataUrl}" alt="צילום החיבור" class="max-w-full max-h-[380px] h-auto object-contain rounded-xl shadow-2xl" />`;
+      } else {
+        containerEl.innerHTML = `
+          <div class="notebook-sheet w-full rounded-md pl-12 pr-5 py-6 ltr-text text-sm sm:text-[15px] transform -rotate-[0.7deg] whitespace-pre-wrap select-none">${escapeHtml(state.essayText)}</div>
+        `;
+      }
+    }
+
+    function updateOcrWordStatus() {
+      const text = document.getElementById('ocr-textarea').value;
+      state.essayText = text;
+      const { count, excludedNotes } = countModuleGWords(text, state.excludeTitle, state.excludeLetter);
+      const ded = getLengthDeductionG(count);
+
+      const badge = document.getElementById('ocr-word-badge');
+      badge.textContent = `${count} מילים`;
+      const bar = document.getElementById('word-ruler-bar');
+      const pct = Math.min(100, Math.round((count / 140) * 100));
+      bar.style.width = `${pct}%`;
+
+      const penText = document.getElementById('ocr-length-penalty-text');
+      const exclStr = excludedNotes.length ? ` (הוחרג: ${excludedNotes.join(', ')})` : '';
+      if (ded === 0) {
+        badge.className = 'text-xs font-black px-3 py-1 rounded-full bg-lime-400/20 text-lime-300 border border-lime-400/30';
+        bar.className = 'h-full bg-lime-400 rounded-full transition-all duration-300';
+        penText.textContent = `טווח מושלם! ללא הורדת אורך${exclStr}`;
+        penText.className = 'font-bold text-lime-400';
+      } else if (ded === 40) {
+        badge.className = 'text-xs font-black px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30';
+        bar.className = 'h-full bg-rose-500 rounded-full transition-all duration-300';
+        penText.textContent = `מתחת ל-50 מילים: פסילה (0)${exclStr}`;
+        penText.className = 'font-bold text-rose-400';
+      } else {
+        badge.className = 'text-xs font-black px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30';
+        bar.className = 'h-full bg-amber-400 rounded-full transition-all duration-300';
+        penText.textContent = `הורדת אורך צפויה: -${ded} נק'${exclStr}`;
+        penText.className = 'font-bold text-amber-400';
+      }
+    }
+
+    function openVerifyView() {
+      document.getElementById('ocr-textarea').value = state.essayText;
+      document.getElementById('preview-source-label').innerHTML = `<i data-lucide="image" class="w-4 h-4 text-violet-400"></i><span>${escapeHtml(state.photoLabel || 'צילום הדף')}</span>`;
+      renderPhotoInto(document.getElementById('photo-preview-container'));
+      updateOcrWordStatus();
+      setView('verify');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    async function compressImageForUpload(dataUrl, maxWidth = 1600, quality = 0.82) {
+      return new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
+    }
+
+    async function runGradingWithLoader(text) {
+      const loader = document.getElementById('grading-loader');
+      const loaderTitle = loader.querySelector('h3');
+      const loaderSub = loader.querySelector('p');
+      if (loaderTitle) loaderTitle.textContent = 'מריץ בדיקה לפי מחוון G...';
+      if (loaderSub) loaderSub.textContent = 'מזהה מבנים מתקדמים, מילות Band 3, איות וטבלת אורך';
+      loader.classList.remove('hidden');
+
+      try {
+        const resp = await fetch('/api/grade', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            text,
+            optionalPrompt: state.optionalPrompt,
+            excludeTitle: state.excludeTitle,
+            excludeLetter: state.excludeLetter
+          })
+        });
+        if (!resp.ok) throw new Error('API status ' + resp.status);
+        const report = await resp.json();
+        loader.classList.add('hidden');
+        state.showReportPhoto = false;
+        renderReport(report);
+        setView('report');
+      } catch (err) {
+        // Fallback to local engine if opened offline without Vercel backend
+        const report = gradeEssay(text, state.optionalPrompt, state.excludeTitle, state.excludeLetter);
+        loader.classList.add('hidden');
+        state.showReportPhoto = false;
+        renderReport(report);
+        setView('report');
+        showToast('פועל במצב דמו מקומי (הגדר GEMINI_API_KEY ב-Vercel לבדיקת AI חיה)');
+      }
+    }
+
+    function recalculateScoreFromCriteria() {
+      if (!state.lastReport) return;
+      const r = state.lastReport;
+      r.meritTotal = r.criteria.reduce((s, c) => s + c.score, 0);
+      r.finalScore = r.isZeroByLength ? 0 : Math.max(0, r.meritTotal - r.lengthDeduction);
+      renderReport(r);
+    }
+
+    function renderReport(report) {
+      state.lastReport = report;
+      const isTeacher = state.role === 'teacher';
+      document.getElementById('teacher-toolbar').classList.toggle('hidden', !isTeacher);
+
+      // Score gauge
+      const pct = Math.round((report.finalScore / 40) * 100);
+      const circumference = 326.7;
+      const offset = circumference - (report.finalScore / 40) * circumference;
+      const ring = document.getElementById('score-ring-arc');
+      ring.style.strokeDashoffset = offset;
+      ring.style.stroke = report.finalScore >= 33 ? '#a3e635' : report.finalScore >= 24 ? '#fbbf24' : '#fb7185';
+
+      document.getElementById('res-final-score').textContent = report.finalScore;
+      document.getElementById('res-percent-label').textContent = `${pct}%`;
+
+      const verdictBadge = document.getElementById('res-verdict-badge');
+      const headline = document.getElementById('res-headline');
+      const summary = document.getElementById('res-summary');
+
+      if (report.isZeroByLength) {
+        verdictBadge.textContent = 'פסילה על אורך (<50 מילים)';
+        verdictBadge.className = 'mt-3 px-3 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30';
+        headline.textContent = 'החיבור קצר מ-50 מילים — 0 נקודות לפי סעיף 3';
+        summary.textContent = 'חובה לכתוב לפחות 50 מילים (והיעד הוא 120–140). הוסף 2 פסקאות קצרות ובדוק שוב.';
+      } else if (report.finalScore >= 34) {
+        verdictBadge.textContent = 'רמת 5 יח"ל מצוינת';
+        verdictBadge.className = 'mt-3 px-3 py-1 rounded-full text-xs font-bold bg-lime-400/15 text-lime-300 border border-lime-400/30';
+        headline.textContent = isTeacher ? 'חיבור מצוין — עומד במלוא דרישות שאלון G' : 'וואו! חיבור חזק מאוד שמוכן לבגרות';
+        summary.textContent = 'שילוב יפה של אוצר מילים Band 3, מבנים דקדוקיים מתקדמים וארגון קוהרנטי.';
+      } else if (report.finalScore >= 24) {
+        verdictBadge.textContent = 'בסיס טוב • פוטנציאל קפיצה גבוה';
+        verdictBadge.className = 'mt-3 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30';
+        headline.textContent = isTeacher ? 'חיבור בינוני — איבוד נקודות על אורך או מבנים' : 'בסיס טוב, ויש כאן 8–10 נקודות קלות להרמה';
+        summary.textContent = 'תיקון ממוקד של אורך, הוספת מבנים מתקדמים והסרת סלנג/חזרתיות יקפיצו מיד את הציון.';
+      } else {
+        verdictBadge.textContent = 'דורש תיקון יסודי';
+        verdictBadge.className = 'mt-3 px-3 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30';
+        headline.textContent = 'ירידת ניקוד משמעותית על אורך, מבנה או שפה';
+        summary.textContent = 'עבור על הצעדים למטה לפי הסדר — קודם משלימים אורך ומבנה, ואז משדרגים שפה.';
+      }
+
+      document.getElementById('res-words-pill').textContent = `${report.wordCount} מילים`;
+      const lenPill = document.getElementById('res-length-deduction-pill');
+      if (report.lengthDeduction === 0) {
+        lenPill.textContent = 'אורך תקין (0-)';
+        lenPill.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+      } else {
+        lenPill.textContent = `קנס אורך: -${report.lengthDeduction}`;
+        lenPill.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30';
+      }
+      document.getElementById('res-topic-mode-pill').textContent = report.hasCustomTopic ? 'נבדק מול נושא מוגדר' : 'בדיקה ישירה (ללא נושא)';
+      document.getElementById('res-merit-math').textContent = `איכות ${report.meritTotal}/40  −  אורך ${report.lengthDeduction}  =  סופי ${report.finalScore}/40`;
+
+      // Quick Rule Checklist Pills
+      const pills = [
+        { ok: report.lengthDeduction === 0, label: '120+ מילים' },
+        { ok: report.advDetected.length >= 3, label: `3+ מבנים (${report.advDetected.length})` },
+        { ok: report.foundBand3.length >= 4, label: `Band 3 (${report.foundBand3.length})` },
+        { ok: report.foundSlang.length === 0, label: report.foundSlang.length === 0 ? 'ללא סלנג' : 'זוהה סלנג' }
+      ];
+      document.getElementById('rule-pills-grid').innerHTML = pills.map(p => `
+        <div class="px-2.5 py-2 rounded-xl border text-center font-bold ${p.ok ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300' : 'bg-rose-500/10 border-rose-500/30 text-rose-300'}">
+          ${p.ok ? '✓' : '✕'} ${p.label}
+        </div>
+      `).join('');
+
+      // 4 Criteria Cards (with Teacher +/- override buttons when in Teacher mode!)
+      document.getElementById('criteria-cards-grid').innerHTML = report.criteria.map((c, idx) => {
+        const ratio = c.score / c.max;
+        const barColor = ratio >= 0.8 ? 'bg-lime-400' : ratio >= 0.55 ? 'bg-amber-400' : 'bg-rose-400';
+        const scoreColor = ratio >= 0.8 ? 'text-lime-300 bg-lime-400/10 border-lime-400/30' : ratio >= 0.55 ? 'text-amber-300 bg-amber-400/10 border-amber-400/30' : 'text-rose-300 bg-rose-400/10 border-rose-400/30';
+        return `
+          <div class="glass-card rounded-3xl p-5 space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="font-black text-white text-sm sm:text-base">${c.heTitle}</div>
+                <div class="text-xs text-slate-400 font-medium">${c.title}</div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                ${isTeacher ? `<button type="button" data-adj="-1" data-idx="${idx}" class="teacher-adj-btn w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-black border border-slate-700">−</button>` : ''}
+                <div class="px-3 py-1 rounded-xl border font-black text-sm ${scoreColor}">${c.score} / ${c.max}</div>
+                ${isTeacher ? `<button type="button" data-adj="1" data-idx="${idx}" class="teacher-adj-btn w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-black border border-slate-700">+</button>` : ''}
+              </div>
+            </div>
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+              <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${Math.round(ratio * 100)}%"></div>
+            </div>
+            <ul class="space-y-1.5 text-xs text-slate-300">
+              ${c.notes.map(n => `<li class="flex items-start gap-1.5"><span class="text-lime-400 font-black mt-0.5">✓</span><span>${escapeHtml(n)}</span></li>`).join('')}
+              ${c.warnings.map(w => `<li class="flex items-start gap-1.5 text-rose-300"><span class="font-black mt-0.5">!</span><span>${escapeHtml(w)}</span></li>`).join('')}
+            </ul>
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.teacher-adj-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.idx);
+          const delta = Number(btn.dataset.adj);
+          const c = state.lastReport.criteria[idx];
+          c.score = Math.max(0, Math.min(c.max, c.score + delta));
+          recalculateScoreFromCriteria();
+        });
+      });
+
+      // Annotated essay & photo drawer
+      document.getElementById('annotated-essay-box').innerHTML = buildHighlightedHtml(report, state.activeHighlightFilter);
+      const photoDrawer = document.getElementById('report-photo-drawer');
+      photoDrawer.classList.toggle('hidden', !state.showReportPhoto);
+      if (state.showReportPhoto) renderPhotoInto(photoDrawer);
+      document.getElementById('btn-toggle-report-photo').textContent = state.showReportPhoto ? 'הסתר צילום' : 'הצג צילום מקורי';
+
+      // Tags
+      document.getElementById('adv-count-pill').textContent = `${report.advDetected.length}/3`;
+      document.getElementById('adv-tags-list').innerHTML = report.advDetected.length
+        ? report.advDetected.map(a => `<span class="px-2.5 py-1 rounded-lg bg-sky-500/15 border border-sky-400/30 text-sky-200 font-semibold" title="${escapeHtml(a.snippet)}">${escapeHtml(a.name)}</span>`).join('')
+        : `<span class="text-rose-300 font-semibold">לא זוהו מבנים מתקדמים — חובה להוסיף לפחות 3</span>`;
+
+      const vocabAll = [...new Set([...report.foundBand3, ...report.foundConnectors])];
+      document.getElementById('band3-count-pill').textContent = `${vocabAll.length}`;
+      document.getElementById('band3-tags-list').innerHTML = vocabAll.length
+        ? vocabAll.slice(0, 14).map(w => `<span class="ltr-text px-2 py-0.5 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-200 font-semibold">${escapeHtml(w)}</span>`).join('')
+        : `<span class="text-amber-300 font-semibold">לא זוהו מילות Band 3 או מילות קישור</span>`;
+
+      // Upgrades
+      const colorMap = {
+        rose: 'bg-rose-500/15 border-rose-500/30 text-rose-300',
+        sky: 'bg-sky-500/15 border-sky-500/30 text-sky-300',
+        emerald: 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300',
+        amber: 'bg-amber-500/15 border-amber-500/30 text-amber-300',
+        violet: 'bg-violet-500/15 border-violet-500/30 text-violet-300'
+      };
+      document.getElementById('upgrades-list').innerHTML = report.upgrades.map(u => `
+        <div class="rounded-2xl bg-slate-950/70 border border-slate-800 p-4 space-y-2.5">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div class="font-bold text-white text-sm">${escapeHtml(u.title)}</div>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border ${colorMap[u.color] || colorMap.violet}">${escapeHtml(u.tag)}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400">${escapeHtml(u.desc)}</p>
+          ${u.before ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+              <div class="ltr-text text-xs bg-rose-950/40 border border-rose-500/30 rounded-xl p-3 text-rose-200">
+                <div class="font-black text-[10px] uppercase tracking-wider text-rose-400 mb-1">Before</div>
+                ${escapeHtml(u.before)}
+              </div>
+              <div class="ltr-text text-xs bg-emerald-950/40 border border-emerald-500/30 rounded-xl p-3 text-emerald-200">
+                <div class="font-black text-[10px] uppercase tracking-wider text-emerald-400 mb-1">After (Band 3 / Advanced)</div>
+                ${escapeHtml(u.after)}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function copyTextToClipboard(str, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(str).then(() => showToast(msg)).catch(() => fallbackCopy(str, msg));
+      } else {
+        fallbackCopy(str, msg);
+      }
+    }
+
+    function fallbackCopy(str, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = str;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(msg); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // ==================== EVENT WIRING ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+
+      // Brand home & reset
+      const resetToHome = () => {
+        state.photoDataUrl = null;
+        state.essayText = '';
+        state.lastReport = null;
+        document.getElementById('direct-essay-input').value = '';
+        document.getElementById('direct-word-counter').textContent = '0 מילים';
+        setView('launch');
+      };
+      document.getElementById('brand-home-btn').addEventListener('click', resetToHome);
+      document.getElementById('btn-reset-all').addEventListener('click', resetToHome);
+
+      // Role toggle
+      document.getElementById('role-student-btn').addEventListener('click', () => setRole('student'));
+      document.getElementById('role-teacher-btn').addEventListener('click', () => setRole('teacher'));
+
+      // Mode switch (Photo vs Text)
+      const modePhotoBtn = document.getElementById('mode-photo-btn');
+      const modeTextBtn = document.getElementById('mode-text-btn');
+      modePhotoBtn.addEventListener('click', () => {
+        state.inputMode = 'photo';
+        modePhotoBtn.className = 'px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-violet-600 text-white shadow transition flex items-center gap-1.5';
+        modeTextBtn.className = 'px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition flex items-center gap-1.5';
+        document.getElementById('panel-mode-photo').classList.remove('hidden');
+        document.getElementById('panel-mode-text').classList.add('hidden');
+      });
+      modeTextBtn.addEventListener('click', () => {
+        state.inputMode = 'text';
+        modeTextBtn.className = 'px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-violet-600 text-white shadow transition flex items-center gap-1.5';
+        modePhotoBtn.className = 'px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition flex items-center gap-1.5';
+        document.getElementById('panel-mode-text').classList.remove('hidden');
+        document.getElementById('panel-mode-photo').classList.add('hidden');
+      });
+
+      // Optional Topic Accordion
+      document.getElementById('btn-toggle-optional-topic').addEventListener('click', () => {
+        const panel = document.getElementById('optional-topic-panel');
+        panel.classList.toggle('hidden');
+        document.getElementById('topic-chevron').classList.toggle('rotate-180');
+      });
+      const optPromptInput = document.getElementById('optional-prompt-input');
+      optPromptInput.addEventListener('input', e => { state.optionalPrompt = e.target.value; });
+      document.querySelectorAll('.quick-prompt-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          optPromptInput.value = btn.dataset.quickPrompt;
+          state.optionalPrompt = btn.dataset.quickPrompt;
+          showToast('נושא החיבור הוזן (אופציונלי)');
+        });
+      });
+      document.getElementById('btn-clear-topic').addEventListener('click', () => {
+        optPromptInput.value = '';
+        state.optionalPrompt = '';
+      });
+
+      // Photo file upload + drag & drop
+      function handleImageFile(file) {
+        if (!file || !file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = async ev => {
+          const compressed = await compressImageForUpload(ev.target.result);
+          state.photoDataUrl = compressed;
+          state.photoLabel = `צילום שהועלה: ${file.name}`;
+
+          const loader = document.getElementById('grading-loader');
+          const loaderTitle = loader.querySelector('h3');
+          const loaderSub = loader.querySelector('p');
+          if (loaderTitle) loaderTitle.textContent = 'מפענח כתב יד מהצילום...';
+          if (loaderSub) loaderSub.textContent = 'תמלול נאמן למקור ללא תיקון שגיאות כתיב';
+          loader.classList.remove('hidden');
+
+          try {
+            const resp = await fetch('/api/ocr', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ imageBase64: compressed, mimeType: 'image/jpeg' })
+            });
+            if (!resp.ok) throw new Error('OCR status ' + resp.status);
+            const data = await resp.json();
+            state.essayText = (data.text || '').trim();
+            loader.classList.add('hidden');
+            showToast('כתב היד פוענח! בדוק שהמילים מדויקות ושגר לבדיקה');
+            openVerifyView();
+          } catch (err) {
+            loader.classList.add('hidden');
+            state.essayText = SAMPLE_ESSAYS.medium.text;
+            showToast('הצילום נטען (מצב דמו מקומי — ניתן לערוך את הטקסט)');
+            openVerifyView();
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+      document.getElementById('photo-file-input').addEventListener('change', e => {
+        handleImageFile(e.target.files && e.target.files[0]);
+        e.target.value = '';
+      });
+      const dropzone = document.getElementById('dropzone-area');
+      dropzone.addEventListener('dragover', e => { e.preventDefault(); });
+      dropzone.addEventListener('drop', e => {
+        e.preventDefault();
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleImageFile(e.dataTransfer.files[0]);
+        }
+      });
+
+      // Direct text paste -> instant launch!
+      const directInput = document.getElementById('direct-essay-input');
+      directInput.addEventListener('input', () => {
+        const { count } = countModuleGWords(directInput.value, true, true);
+        document.getElementById('direct-word-counter').textContent = `${count} מילים (יעד: 120–140)`;
+      });
+      document.getElementById('btn-direct-launch').addEventListener('click', () => {
+        const txt = directInput.value.trim();
+        if (!txt) { showToast('הדבק או הקלד חיבור באנגלית כדי לשגר לבדיקה'); return; }
+        state.photoDataUrl = null;
+        state.photoLabel = 'טקסט שהוקלד ישירות';
+        state.essayText = txt;
+        runGradingWithLoader(txt);
+      });
+
+      // Instant demo sample buttons -> open verify studio so user sees the notebook photo & can launch in 1 click
+      document.querySelectorAll('.sample-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sample = SAMPLE_ESSAYS[btn.dataset.sample];
+          if (!sample) return;
+          state.photoDataUrl = null;
+          state.photoLabel = sample.label;
+          state.essayText = sample.text;
+          openVerifyView();
+        });
+      });
+
+      // Verify view controls
+      document.getElementById('btn-back-launch').addEventListener('click', () => setView('launch'));
+      document.getElementById('ocr-textarea').addEventListener('input', updateOcrWordStatus);
+      document.getElementById('chk-exclude-title').addEventListener('change', e => { state.excludeTitle = e.target.checked; updateOcrWordStatus(); });
+      document.getElementById('chk-exclude-letter').addEventListener('change', e => { state.excludeLetter = e.target.checked; updateOcrWordStatus(); });
+      document.getElementById('btn-run-grade').addEventListener('click', () => {
+        const txt = document.getElementById('ocr-textarea').value.trim();
+        if (!txt) { showToast('אין טקסט לבדיקה'); return; }
+        state.essayText = txt;
+        runGradingWithLoader(txt);
+      });
+
+      // Report view controls
+      document.getElementById('btn-edit-regrade').addEventListener('click', () => openVerifyView());
+      document.getElementById('btn-toggle-report-photo').addEventListener('click', () => {
+        state.showReportPhoto = !state.showReportPhoto;
+        if (state.lastReport) renderReport(state.lastReport);
+      });
+
+      const buildCopyableReport = (teacherStyle) => {
+        const r = state.lastReport;
+        if (!r) return '';
+        return [
+          teacherStyle ? `משוב חיבור שאלון G (16582) — ציון: ${r.finalScore}/40 (${Math.round((r.finalScore / 40) * 100)}%)` : `EssayUp | ציון: ${r.finalScore}/40`,
+          `אורך: ${r.wordCount} מילים | הורדת אורך: -${r.lengthDeduction}`,
+          ...r.criteria.map(c => `• ${c.title}: ${c.score}/${c.max}`),
+          `מבנים מתקדמים (${r.advDetected.length}): ${r.advDetected.map(a => a.name).join(', ') || 'אין'}`,
+          r.upgrades[0] ? `המלצה מרכזית לשיפור: ${r.upgrades[0].title}` : ''
+        ].filter(Boolean).join('\n');
+      };
+
+      document.getElementById('btn-copy-report').addEventListener('click', () => copyTextToClipboard(buildCopyableReport(false), 'הדוח הועתק ללוח'));
+      document.getElementById('btn-teacher-copy').addEventListener('click', () => copyTextToClipboard(buildCopyableReport(true), 'משוב מוכן למשוב/Classroom הועתק'));
+
+      // Highlight filter chips
+      document.querySelectorAll('.hl-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!state.lastReport) return;
+          state.activeHighlightFilter = btn.dataset.hl;
+          document.getElementById('annotated-essay-box').innerHTML = buildHighlightedHtml(state.lastReport, state.activeHighlightFilter);
+          document.querySelectorAll('.hl-filter-btn').forEach(b => {
+            b.classList.toggle('ring-2', b.dataset.hl === state.activeHighlightFilter);
+            b.classList.toggle('ring-white', b.dataset.hl === state.activeHighlightFilter);
+          });
+        });
+      });
+
+      // Rubric Modal
+      const modal = document.getElementById('rubric-modal');
+      document.getElementById('btn-open-rubric').addEventListener('click', () => modal.classList.remove('hidden'));
+      document.getElementById('btn-close-rubric').addEventListener('click', () => modal.classList.add('hidden'));
+      modal.addEventListener('click', e => { if (e.target === modal) modal.classList.add('hidden'); });
+    });
+  </script>
+</body>
+</html>

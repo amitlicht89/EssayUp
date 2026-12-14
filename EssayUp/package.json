@@ -1,0 +1,10 @@
+{
+  "name": "essayup",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "EssayUp — AI-powered Module G (5-unit English Bagrut, 16582) essay grader based on the official Israeli Ministry of Education rubric.",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
