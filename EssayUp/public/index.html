@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EssayUp | בודק חיבורים לשאלון G (5 יח"ל)</title>
+  <title>EssayUp | בודק חיבורים לשאלונים G ו-C (4–5 יח"ל)</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
@@ -111,7 +111,7 @@
 
   <!-- Top Bar -->
   <header class="sticky top-0 z-30 bg-slate-950/80 backdrop-blur-xl border-b border-slate-800/80">
-    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-2 sm:gap-3">
       <!-- Brand -->
       <button id="brand-home-btn" type="button" class="flex items-center gap-2.5 min-w-0 text-right group">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-lime-400 to-emerald-400 text-slate-950 flex items-center justify-center font-black text-base shadow-lg shadow-lime-400/25 shrink-0 group-hover:-translate-y-0.5 transition">
@@ -120,13 +120,13 @@
         <div class="min-w-0">
           <div class="font-black text-white tracking-tight leading-tight flex items-center gap-1.5">
             <span class="ltr-text">Essay<span class="text-lime-400">Up</span></span>
-            <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-violet-500/20 text-violet-300 border border-violet-500/30">5 יח"ל</span>
+            <span id="header-units-badge" class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-violet-500/20 text-violet-300 border border-violet-500/30">G • 5 יח"ל</span>
           </div>
-          <div class="text-[11px] text-slate-400 truncate hidden sm:block">מנוע AI לפי מחוון משרד החינוך (16582)</div>
+          <div class="text-[11px] text-slate-400 truncate hidden sm:block">מנוע AI לפי מחוון משרד החינוך</div>
         </div>
       </button>
 
-      <!-- Role Toggle (Student / Teacher) + Rubric Button -->
+      <!-- Controls: Role Toggle + Rubric Button + Reset -->
       <div class="flex items-center gap-2 shrink-0">
         <div class="inline-flex items-center bg-slate-900 border border-slate-800 rounded-xl p-1 text-xs">
           <button id="role-student-btn" type="button" class="px-2.5 py-1 rounded-lg font-bold bg-lime-400 text-slate-950 transition flex items-center gap-1">
@@ -164,11 +164,37 @@
           <span id="hero-role-pill">מצב תלמיד • העלאה מהירה וציון תוך שניות</span>
         </div>
         <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-[1.12]">
-          צלם את הדף. <span class="text-transparent bg-clip-text bg-gradient-to-l from-lime-300 via-emerald-300 to-cyan-300">שגר ל-AI.</span><br />קבל ציון מדויק מתוך 40.
+          צלם את הדף. <span class="text-transparent bg-clip-text bg-gradient-to-l from-lime-300 via-emerald-300 to-cyan-300">שגר ל-AI.</span><br />
+          קבל ציון מדויק מתוך <span id="hero-max-pts">40</span>.
         </h1>
         <p class="text-sm sm:text-base text-slate-400 max-w-xl mx-auto">
-          בלי טפסים ובלי הקדמות — מעלים צילום מהטלפון או מדביקים חיבור, והמנוע בודק אך ורק לפי מחוון שאלון G של משרד החינוך.
+          בחר את השאלון, העלה צילום מהטלפון או הדבק חיבור — והמנוע בודק אך ורק לפי המחוון הרשמי של משרד החינוך.
         </p>
+      </div>
+
+      <!-- Module Selector (G vs C) -->
+      <div class="max-w-3xl mx-auto grid grid-cols-2 gap-3">
+        <button id="mod-btn-G" type="button" class="text-right p-3.5 sm:p-4 rounded-2xl border-2 border-lime-400 bg-lime-400/10 transition flex items-center justify-between gap-2 shadow-lg shadow-lime-400/10">
+          <div>
+            <div class="font-black text-white text-sm sm:text-base flex items-center gap-2">
+              <span>שאלון G</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-lime-400 text-slate-950">5 יח"ל</span>
+            </div>
+            <div class="text-xs text-slate-300 mt-0.5">40 נקודות • 120–140 מילים</div>
+          </div>
+          <i data-lucide="check-circle-2" class="w-5 h-5 text-lime-400 shrink-0"></i>
+        </button>
+
+        <button id="mod-btn-C" type="button" class="text-right p-3.5 sm:p-4 rounded-2xl border border-slate-800 bg-slate-900/70 hover:border-cyan-400/60 transition flex items-center justify-between gap-2">
+          <div>
+            <div class="font-black text-slate-200 text-sm sm:text-base flex items-center gap-2">
+              <span>שאלון C</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-cyan-500/20 text-cyan-300">4 יח"ל</span>
+            </div>
+            <div class="text-xs text-slate-400 mt-0.5">30 נקודות • 70–90 מילים</div>
+          </div>
+          <i data-lucide="circle" class="w-5 h-5 text-slate-600 shrink-0"></i>
+        </button>
       </div>
 
       <!-- Main Dropzone Card -->
@@ -199,7 +225,7 @@
                 <i data-lucide="scan-line" class="w-8 h-8"></i>
               </div>
               <div class="text-lg sm:text-xl font-extrabold text-white">צלם חיבור מהמצלמה או גרור תמונה לכאן</div>
-              <p class="text-xs sm:text-sm text-slate-400 mt-1.5">תומך בכתב יד על דף מחברת / דפדפת • JPG, PNG</p>
+              <p id="dropzone-sub" class="text-xs sm:text-sm text-slate-400 mt-1.5">תומך בכתב יד על דף מחברת / דפדפת • שאלון G (120–140 מילים)</p>
               <div class="mt-5 inline-flex items-center gap-2 px-6 py-3 rounded-xl neon-btn text-sm font-black transition">
                 <i data-lucide="camera" class="w-4 h-4"></i>
                 <span>פתח מצלמה / העלה צילום</span>
@@ -208,39 +234,17 @@
             <input id="photo-file-input" type="file" accept="image/*" capture="environment" class="hidden" />
           </label>
 
-          <!-- Instant One-Click Demo Samples -->
+          <!-- Instant One-Click Demo Samples (Dynamic per Module!) -->
           <div class="pt-1 space-y-2.5">
             <div class="flex items-center justify-between text-xs">
               <span class="font-bold text-slate-300 flex items-center gap-1.5">
                 <i data-lucide="zap" class="w-3.5 h-3.5 text-lime-400"></i>
-                <span>או שגר דוגמה חיה לבדיקה בלחיצה:</span>
+                <span id="samples-heading">או שגר דוגמה חיה לשאלון G בלחיצה:</span>
               </span>
               <span class="text-slate-500 hidden sm:inline">מדמה צילום דף + פענוח + ציון</span>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <button type="button" data-sample="strong" class="sample-btn text-right p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-emerald-400/70 hover:bg-emerald-950/30 transition group">
-                <div class="flex items-center justify-between gap-2 mb-1">
-                  <span class="font-bold text-sm text-white group-hover:text-emerald-300">חיבור חזק</span>
-                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300">~132 מילים</span>
-                </div>
-                <p class="text-[11px] text-slate-400 leading-relaxed">Band 3, 4 מבנים מתקדמים, פסקאות נקיות.</p>
-              </button>
-
-              <button type="button" data-sample="medium" class="sample-btn text-right p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-amber-400/70 hover:bg-amber-950/30 transition group">
-                <div class="flex items-center justify-between gap-2 mb-1">
-                  <span class="font-bold text-sm text-white group-hover:text-amber-300">חיבור בינוני</span>
-                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300">~104 מילים</span>
-                </div>
-                <p class="text-[11px] text-slate-400 leading-relaxed">קנס אורך (-4), סלנג (BTW) וחוסר מבנים.</p>
-              </button>
-
-              <button type="button" data-sample="weak" class="sample-btn text-right p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-rose-400/70 hover:bg-rose-950/30 transition group">
-                <div class="flex items-center justify-between gap-2 mb-1">
-                  <span class="font-bold text-sm text-white group-hover:text-rose-300">קצר + בעיות מבנה</span>
-                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300">~74 מילים</span>
-                </div>
-                <p class="text-[11px] text-slate-400 leading-relaxed">פתיחת "Hi, my name is..." וקנס -16.</p>
-              </button>
+            <div id="samples-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <!-- Populated dynamically by JS -->
             </div>
           </div>
         </div>
@@ -268,36 +272,16 @@
           </button>
 
           <div id="optional-topic-panel" class="hidden mt-3 space-y-2.5 fade-up">
-            <textarea id="optional-prompt-input" rows="2" class="ltr-text w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500" placeholder="Optional: Paste the Bagrut prompt here (e.g., Should schools ban smartphones during school hours?)"></textarea>
-            <div class="flex flex-wrap gap-1.5 text-[11px]">
-              <span class="text-slate-500 self-center ml-1">או בחר מהיר:</span>
-              <button type="button" data-quick-prompt="Many schools have decided to ban smartphones during school hours. Do you think this is a good idea? State and explain your opinion." class="quick-prompt-chip px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-violet-600/30 text-slate-300 border border-slate-700 transition">סמארטפונים בכיתה</button>
-              <button type="button" data-quick-prompt="Should high school students be required to volunteer in their community in order to graduate? State and explain your opinion." class="quick-prompt-chip px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-violet-600/30 text-slate-300 border border-slate-700 transition">התנדבות חובה</button>
-              <button type="button" data-quick-prompt="Present the advantages and disadvantages of online learning and express your opinion." class="quick-prompt-chip px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-violet-600/30 text-slate-300 border border-slate-700 transition">למידה מקוונת</button>
-              <button type="button" id="btn-clear-topic" class="px-2.5 py-1 rounded-lg text-rose-400 hover:bg-rose-500/10 transition">נקה</button>
+            <textarea id="optional-prompt-input" rows="2" class="ltr-text w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500" placeholder="Optional: Paste the Bagrut prompt here..."></textarea>
+            <div id="quick-prompts-row" class="flex flex-wrap gap-1.5 text-[11px]">
+              <!-- Populated dynamically per module -->
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Compact Value Pills -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto text-center text-xs">
-        <div class="glass-card rounded-2xl p-3">
-          <div class="font-black text-lime-400 text-base">40 נק'</div>
-          <div class="text-slate-400 mt-0.5">4 קריטריוני המחוון</div>
-        </div>
-        <div class="glass-card rounded-2xl p-3">
-          <div class="font-black text-violet-400 text-base">3+ מבנים</div>
-          <div class="text-slate-400 mt-0.5">זיהוי Language Use</div>
-        </div>
-        <div class="glass-card rounded-2xl p-3">
-          <div class="font-black text-cyan-400 text-base">120–140</div>
-          <div class="text-slate-400 mt-0.5">טבלת אורך אוטומטית</div>
-        </div>
-        <div class="glass-card rounded-2xl p-3">
-          <div class="font-black text-amber-400 text-base">Band 3</div>
-          <div class="text-slate-400 mt-0.5">אוצר מילים וקישור</div>
-        </div>
+      <!-- Compact Value Pills (Dynamic per Module!) -->
+      <div id="value-pills-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto text-center text-xs">
       </div>
     </section>
 
@@ -305,7 +289,7 @@
     <section id="view-verify" class="hidden space-y-5 fade-up">
       <div class="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <div class="text-xs font-bold text-lime-400 uppercase tracking-wider">שלב אימות מהיר • ללא תיקון אוטומטי</div>
+          <div id="verify-sub-badge" class="text-xs font-bold text-lime-400 uppercase tracking-wider">שלב אימות מהיר • שאלון G</div>
           <h2 class="text-xl sm:text-2xl font-black text-white">בדוק שהתמלול תואם לדף ושגר לבדיקה</h2>
         </div>
         <button id="btn-back-launch" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 border border-slate-700 transition">
@@ -339,7 +323,7 @@
           <!-- Visual Word Length Ruler -->
           <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-3.5 space-y-2.5">
             <div class="flex items-center justify-between text-xs">
-              <span class="text-slate-400 font-medium">מד אורך רשמי (יעד: 120–140 מילים)</span>
+              <span id="ocr-ruler-label" class="text-slate-400 font-medium">מד אורך רשמי (יעד: 120–140 מילים)</span>
               <span id="ocr-length-penalty-text" class="font-bold text-lime-400">ללא הורדת אורך</span>
             </div>
             <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden relative">
@@ -359,7 +343,7 @@
 
           <button id="btn-run-grade" type="button" class="w-full py-3.5 rounded-2xl neon-btn font-black text-sm sm:text-base flex items-center justify-center gap-2 transition">
             <i data-lucide="sparkles" class="w-5 h-5"></i>
-            <span>שגר לבדיקה לפי המחוון הרשמי</span>
+            <span id="btn-run-grade-text">שגר לבדיקה לפי המחוון הרשמי</span>
           </button>
         </div>
       </div>
@@ -373,8 +357,8 @@
           <div class="laser-line absolute inset-x-0 h-0.5 bg-lime-400 shadow-[0_0_12px_#a3e635]"></div>
         </div>
         <div>
-          <h3 class="font-black text-white text-lg">מריץ בדיקה לפי מחוון G...</h3>
-          <p class="text-xs text-slate-400 mt-1">מזהה מבנים מתקדמים, מילות Band 3, איות וטבלת אורך</p>
+          <h3 id="loader-title" class="font-black text-white text-lg">מריץ בדיקה לפי המחוון...</h3>
+          <p id="loader-sub" class="text-xs text-slate-400 mt-1">מנתח קריטריונים, אוצר מילים, איות וטבלת אורך</p>
         </div>
       </div>
     </div>
@@ -382,7 +366,7 @@
     <!-- ==================== VIEW 3: BENTO RUBRIC REPORT ==================== -->
     <section id="view-report" class="hidden space-y-5 fade-up">
 
-      <!-- Teacher Mode Quick Action Banner (visible only in Teacher mode) -->
+      <!-- Teacher Mode Quick Action Banner -->
       <div id="teacher-toolbar" class="hidden glass-card rounded-2xl p-4 border-violet-500/40 bg-violet-950/25 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div class="flex items-center gap-2.5 text-xs sm:text-sm">
           <div class="w-8 h-8 rounded-xl bg-violet-500/20 text-violet-300 flex items-center justify-center shrink-0">
@@ -409,7 +393,7 @@
               <circle id="score-ring-arc" class="score-ring" cx="60" cy="60" r="52" fill="none" stroke="#a3e635" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"></circle>
             </svg>
             <div class="absolute inset-0 flex flex-col items-center justify-center">
-              <div class="text-4xl font-black text-white leading-none"><span id="res-final-score">0</span><span class="text-lg font-bold text-slate-500">/40</span></div>
+              <div class="text-4xl font-black text-white leading-none"><span id="res-final-score">0</span><span id="res-max-score" class="text-lg font-bold text-slate-500">/40</span></div>
               <div id="res-percent-label" class="text-xs font-black text-lime-400 mt-1.5 px-2 py-0.5 rounded-full bg-lime-400/10">0%</div>
             </div>
           </div>
@@ -422,6 +406,7 @@
         <div class="lg:col-span-7 glass-card rounded-3xl p-6 flex flex-col justify-between space-y-4">
           <div class="space-y-2">
             <div class="flex flex-wrap items-center gap-2">
+              <span id="res-module-pill" class="px-2.5 py-1 rounded-lg text-xs font-black bg-lime-400/15 text-lime-300 border border-lime-400/30">שאלון G</span>
               <span id="res-words-pill" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 border border-slate-700">0 מילים</span>
               <span id="res-length-deduction-pill" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">ללא הורדת אורך</span>
               <span id="res-topic-mode-pill" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-violet-500/15 text-violet-300 border border-violet-500/30">בדיקה חופשית</span>
@@ -448,9 +433,7 @@
       </div>
 
       <!-- 4 Official Criteria Cards -->
-      <div id="criteria-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <!-- Populated by JS -->
-      </div>
+      <div id="criteria-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
 
       <!-- Annotated Essay + Original Photo Switcher -->
       <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
@@ -468,7 +451,7 @@
           <div id="highlight-filters" class="flex flex-wrap gap-1.5 text-xs">
             <button type="button" data-hl="all" class="hl-filter-btn px-3 py-1 rounded-full font-bold bg-white text-slate-950 transition">הכל</button>
             <button type="button" data-hl="adv" class="hl-filter-btn px-3 py-1 rounded-full font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30 transition">מבנים מתקדמים</button>
-            <button type="button" data-hl="band3" class="hl-filter-btn px-3 py-1 rounded-full font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 transition">Band 3 וקישור</button>
+            <button type="button" data-hl="band3" class="hl-filter-btn px-3 py-1 rounded-full font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 transition">אוצר מילים וקישור</button>
             <button type="button" data-hl="warn" class="hl-filter-btn px-3 py-1 rounded-full font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 transition">חזרתיות / סלנג</button>
             <button type="button" data-hl="err" class="hl-filter-btn px-3 py-1 rounded-full font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30 transition">איות ומכניקה</button>
           </div>
@@ -478,18 +461,18 @@
 
         <div id="annotated-essay-box" class="ltr-text bg-slate-950/90 border border-slate-800 rounded-2xl p-5 text-sm sm:text-base leading-8 text-slate-200 whitespace-pre-wrap"></div>
 
-        <!-- Detected Structures & Band 3 Badges -->
+        <!-- Detected Structures & Vocab Badges -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div class="bg-sky-950/30 border border-sky-500/25 rounded-2xl p-4">
             <div class="text-xs font-bold text-sky-200 mb-2.5 flex items-center justify-between">
-              <span>מבנים מתקדמים שזוהו (נדרש 3 לפחות)</span>
+              <span id="adv-box-title">מבנים מתקדמים שזוהו (נדרש 3 לפחות)</span>
               <span id="adv-count-pill" class="px-2 py-0.5 rounded-md bg-sky-500/20 text-sky-300 font-black">0/3</span>
             </div>
             <div id="adv-tags-list" class="flex flex-wrap gap-1.5 text-xs"></div>
           </div>
           <div class="bg-emerald-950/30 border border-emerald-500/25 rounded-2xl p-4">
             <div class="text-xs font-bold text-emerald-200 mb-2.5 flex items-center justify-between">
-              <span>אוצר מילים Band 3 ומילות קישור</span>
+              <span id="band3-box-title">אוצר מילים Band 3 ומילות קישור</span>
               <span id="band3-count-pill" class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 font-black">0</span>
             </div>
             <div id="band3-tags-list" class="flex flex-wrap gap-1.5 text-xs"></div>
@@ -511,6 +494,7 @@
     </section>
 
   </main>
+
   <!-- Footer -->
   <footer class="border-t border-slate-800/80 bg-slate-950/60 mt-10">
     <div class="max-w-5xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
@@ -519,92 +503,27 @@
     </div>
   </footer>
 
-  <!-- Official Rubric Modal -->
+  <!-- Official Rubric Modal (Supports Both G & C!) -->
   <div id="rubric-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
     <div class="glass-card rounded-3xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden border-slate-700">
-      <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+      <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between gap-3 flex-wrap">
         <div>
-          <h3 class="font-black text-white">מחוון הערכה רשמי – שאלון G (16582)</h3>
-          <p class="text-xs text-slate-400">משרד החינוך • מעודכן לחורף 2020 • סה"כ 40 נקודות</p>
+          <h3 class="font-black text-white">מחוון הערכה רשמי – משרד החינוך</h3>
+          <p class="text-xs text-slate-400">בחר שאלון לצפייה בקריטריונים ובטבלת הורדות האורך</p>
         </div>
-        <button id="btn-close-rubric" type="button" class="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <div class="p-5 overflow-y-auto space-y-5 text-xs sm:text-sm text-slate-300">
-        <div class="overflow-x-auto">
-          <table class="w-full border-collapse text-right">
-            <thead>
-              <tr class="bg-slate-900 text-slate-200">
-                <th class="p-2.5 border border-slate-800">קריטריון</th>
-                <th class="p-2.5 border border-slate-800">מקסימום</th>
-                <th class="p-2.5 border border-slate-800">רמות</th>
-                <th class="p-2.5 border border-slate-800">כללי הורדה במחוון</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td class="p-2.5 border border-slate-800 font-bold text-white">Content & Organization</td>
-                <td class="p-2.5 border border-slate-800 font-black text-lime-400">8</td>
-                <td class="p-2.5 border border-slate-800">8 / 5 / 2 / 0</td>
-                <td class="p-2.5 border border-slate-800">פיתוח רעיון, ארגון וקוהרנטיות. עד 50% הורדה על רשימות, פורמט מכתב לא רלוונטי, "Hi, my name is..." או היעדר פתיחה/סיום.</td>
-              </tr>
-              <tr>
-                <td class="p-2.5 border border-slate-800 font-bold text-white">Vocabulary</td>
-                <td class="p-2.5 border border-slate-800 font-black text-lime-400">10</td>
-                <td class="p-2.5 border border-slate-800">10 / 6 / 3 / 0</td>
-                <td class="p-2.5 border border-slate-800">מגוון Band 3, ביטויים ומילות קישור. עד 3- נק' על חזרתיות (very, much) ועד 3- נק' על סלנג/קיצורים (4U, BTW).</td>
-              </tr>
-              <tr>
-                <td class="p-2.5 border border-slate-800 font-bold text-white">Language Use</td>
-                <td class="p-2.5 border border-slate-800 font-black text-lime-400">16</td>
-                <td class="p-2.5 border border-slate-800">16 / 10 / 5 / 0</td>
-                <td class="p-2.5 border border-slate-800">זמנים בסיסיים + <strong>לפחות 3 מבנים מתקדמים מגוונים</strong> (Passive, Conditionals, Relative Clauses, Perfect, Gerunds וכו'). היעדר מבנים מתקדמים: עד 6- נק'.</td>
-              </tr>
-              <tr>
-                <td class="p-2.5 border border-slate-800 font-bold text-white">Mechanics</td>
-                <td class="p-2.5 border border-slate-800 font-black text-lime-400">6</td>
-                <td class="p-2.5 border border-slate-800">6 / 4 / 2 / 0</td>
-                <td class="p-2.5 border border-slate-800">איות, פיסוק, אותיות גדולות, פסקאות ו-run-on sentences. <strong>על איות בלבד מקסימום 3- נק'.</strong></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="space-y-2">
-          <h4 class="font-bold text-white">טבלת הורדות אורך – שאלון G (120–140 מילים)</h4>
-          <p class="text-xs text-slate-400">סעיף 5: קודם מעריכים על בסיס איכות ורק אחר כך מקזזים אורך. מתחת ל-50 מילים – 0 לכל המטלה.</p>
-          <div class="overflow-x-auto">
-            <table class="w-full border-collapse text-center text-xs">
-              <thead>
-                <tr class="bg-slate-900 font-bold text-slate-300">
-                  <th class="p-2 border border-slate-800">מילים</th>
-                  <th class="p-2 border border-slate-800">110–119</th>
-                  <th class="p-2 border border-slate-800">100–109</th>
-                  <th class="p-2 border border-slate-800">90–99</th>
-                  <th class="p-2 border border-slate-800">80–89</th>
-                  <th class="p-2 border border-slate-800">70–79</th>
-                  <th class="p-2 border border-slate-800">60–69</th>
-                  <th class="p-2 border border-slate-800">50–59</th>
-                  <th class="p-2 border border-slate-800 bg-rose-950/60 text-rose-300">&lt; 50</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="font-black text-rose-400">
-                  <td class="p-2 border border-slate-800 text-slate-300 bg-slate-900/60">הורדה</td>
-                  <td class="p-2 border border-slate-800">-2</td>
-                  <td class="p-2 border border-slate-800">-4</td>
-                  <td class="p-2 border border-slate-800">-8</td>
-                  <td class="p-2 border border-slate-800">-12</td>
-                  <td class="p-2 border border-slate-800">-16</td>
-                  <td class="p-2 border border-slate-800">-18</td>
-                  <td class="p-2 border border-slate-800">-20</td>
-                  <td class="p-2 border border-slate-800 bg-rose-950/60">-40 (0)</td>
-                </tr>
-              </tbody>
-            </table>
+        <div class="flex items-center gap-2">
+          <div class="inline-flex bg-slate-900 border border-slate-800 rounded-xl p-1 text-xs">
+            <button id="modal-tab-G" type="button" class="px-3 py-1 rounded-lg font-bold bg-lime-400 text-slate-950 transition">שאלון G (40)</button>
+            <button id="modal-tab-C" type="button" class="px-3 py-1 rounded-lg font-semibold text-slate-400 hover:text-white transition">שאלון C (30)</button>
           </div>
+          <button id="btn-close-rubric" type="button" class="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
         </div>
+      </div>
+
+      <div id="modal-rubric-body" class="p-5 overflow-y-auto space-y-5 text-xs sm:text-sm text-slate-300">
+        <!-- Populated dynamically -->
       </div>
     </div>
   </div>
@@ -616,27 +535,113 @@
   </div>
 
   <script>
-    // ==================== SAMPLES & RUBRIC DATA ====================
-    const SAMPLE_ESSAYS = {
-      strong: {
-        label: 'צילום דף לדוגמה • חיבור חזק',
-        text: `In recent years, smartphones have become an inseparable part of teenagers' lives, yet their presence in classrooms remains controversial. In my opinion, banning smartphones during school hours is a beneficial policy that significantly improves the learning environment.
+    // ==================== MODULE CONFIGS & SAMPLES ====================
+    const MODULE_CONFIG = {
+      G: {
+        code: 'G',
+        unitsLabel: 'G • 5 יח"ל',
+        maxTotal: 40,
+        targetRange: '120–140',
+        minTarget: 120,
+        maxTarget: 140,
+        zeroThreshold: 50,
+        quickPrompts: [
+          { label: 'סמארטפונים בכיתה', text: 'Many schools have decided to ban smartphones during school hours. Do you think this is a good idea? State and explain your opinion.' },
+          { label: 'התנדבות חובה', text: 'Should high school students be required to volunteer in their community in order to graduate? State and explain your opinion.' },
+          { label: 'למידה מקוונת', text: 'Present the advantages and disadvantages of online learning and express your opinion.' }
+        ],
+        samples: [
+          {
+            key: 'strong',
+            title: 'חיבור חזק',
+            badge: '~132 מילים',
+            badgeClass: 'bg-emerald-500/20 text-emerald-300',
+            hoverClass: 'hover:border-emerald-400/70 hover:bg-emerald-950/30',
+            titleHover: 'group-hover:text-emerald-300',
+            desc: 'Band 3, 4 מבנים מתקדמים, פסקאות נקיות.',
+            label: 'צילום דף לדוגמה • שאלון G (חזק)',
+            text: `In recent years, smartphones have become an inseparable part of teenagers' lives, yet their presence in classrooms remains controversial. In my opinion, banning smartphones during school hours is a beneficial policy that significantly improves the learning environment.
 
 First, when students are allowed to keep their phones on their desks, they are constantly distracted by notifications and social media. If schools restrict smartphone use, pupils will concentrate more effectively and achieve higher academic results. Furthermore, reducing screen time encourages face-to-face communication during breaks, which strengthens genuine friendships.
 
 Although some parents claim that phones are necessary for emergencies, schools already provide reliable ways to contact families. Consequently, limiting smartphone access is a crucial step toward creating a focused and supportive atmosphere for every student.`
-      },
-      medium: {
-        label: 'צילום דף לדוגמה • חיבור בינוני',
-        text: `Many schools decided to ban smartphones during school hours. I think banning phones is a very good idea becouse phones make students very distracted in class.
+          },
+          {
+            key: 'medium',
+            title: 'חיבור בינוני',
+            badge: '~104 מילים',
+            badgeClass: 'bg-amber-500/20 text-amber-300',
+            hoverClass: 'hover:border-amber-400/70 hover:bg-amber-950/30',
+            titleHover: 'group-hover:text-amber-300',
+            desc: 'קנס אורך (-4), סלנג (BTW) וחוסר מבנים.',
+            label: 'צילום דף לדוגמה • שאלון G (בינוני)',
+            text: `Many schools decided to ban smartphones during school hours. I think banning phones is a very good idea becouse phones make students very distracted in class.
 
 First, students always look at their phone and they dont listen to the teacher and this is a very big problem for their grades. Also, kids play games alot in the break instead of talking to thier friends. BTW, some people say phones are good for learning, but I think most students just use Instagram.
 
 In conclusion, schools should ban phones so students can focus better and get good grades in school.`
+          },
+          {
+            key: 'weak',
+            title: 'קצר + בעיות מבנה',
+            badge: '~74 מילים',
+            badgeClass: 'bg-rose-500/20 text-rose-300',
+            hoverClass: 'hover:border-rose-400/70 hover:bg-rose-950/30',
+            titleHover: 'group-hover:text-rose-300',
+            desc: 'פתיחת "Hi, my name is..." וקנס -16.',
+            label: 'צילום דף לדוגמה • שאלון G (קצר)',
+            text: `Hi, my name is Danny and I am seventeen years old. I want to write about phones in school. I think phones are very good and very importent for students. We need phones to call our mom and to search things in Google, also we can use it when we are bored in the class and it is very nice. i love my phone very much and every student needs a phone.`
+          }
+        ]
       },
-      weak: {
-        label: 'צילום דף לדוגמה • קצר + בעיות מבנה',
-        text: `Hi, my name is Danny and I am seventeen years old. I want to write about phones in school. I think phones are very good and very importent for students. We need phones to call our mom and to search things in Google, also we can use it when we are bored in the class and it is very nice. i love my phone very much and every student needs a phone.`
+      C: {
+        code: 'C',
+        unitsLabel: 'C • 4 יח"ל',
+        maxTotal: 30,
+        targetRange: '70–90',
+        minTarget: 70,
+        maxTarget: 90,
+        zeroThreshold: 25,
+        quickPrompts: [
+          { label: 'טיול בית ספר מיוחד', text: 'Describe a special school trip you went on and explain why you enjoyed it (70-90 words).' },
+          { label: 'מקום שהייתי רוצה לבקר', text: 'Write about a place you would like to visit in the future and explain why (70-90 words).' },
+          { label: 'חופשה מושלמת', text: 'Describe your ideal vacation. Who would you go with and what would you do? (70-90 words).' }
+        ],
+        samples: [
+          {
+            key: 'strong_c',
+            title: 'חיבור מצוין (4 יח"ל)',
+            badge: '~82 מילים',
+            badgeClass: 'bg-emerald-500/20 text-emerald-300',
+            hoverClass: 'hover:border-emerald-400/70 hover:bg-emerald-950/30',
+            titleHover: 'group-hover:text-emerald-300',
+            desc: 'עומד באורך, פסקה אחת תקינה + בונוס מבנה.',
+            label: 'צילום דף לדוגמה • שאלון C (מצוין)',
+            text: `Last month, our class went on an unforgettable trip to the Galilee, and it was one of the best experiences I have ever had. On the first day, we hiked near a beautiful stream and took many pictures together. In the evening, we sat around a campfire, sang songs, and talked until midnight. I enjoyed this trip because everyone helped each other and we became much closer as a class. If we had another chance, I would definitely go back there.`
+          },
+          {
+            key: 'medium_c',
+            title: 'חיבור בינוני (4 יח"ל)',
+            badge: '~64 מילים',
+            badgeClass: 'bg-amber-500/20 text-amber-300',
+            hoverClass: 'hover:border-amber-400/70 hover:bg-amber-950/30',
+            titleHover: 'group-hover:text-amber-300',
+            desc: 'קנס אורך קל (-1), שגיאות כתיב וסלנג.',
+            label: 'צילום דף לדוגמה • שאלון C (בינוני)',
+            text: `Last year my class go on a trip to Eilat. It was a very good trip and we had alot of fun together. We swam in the sea and saw many fish, and in the night we walked in the mall with our freinds. BTW, the hotel food was very nice and we stayed there three days. I really liked this trip becouse everyone was happy.`
+          },
+          {
+            key: 'weak_c',
+            title: 'קצר + חזרה על רעיון',
+            badge: '~44 מילים',
+            badgeClass: 'bg-rose-500/20 text-rose-300',
+            hoverClass: 'hover:border-rose-400/70 hover:bg-rose-950/30',
+            titleHover: 'group-hover:text-rose-300',
+            desc: 'קנס -6 על אורך, פתיחת היכרות וחזרתיות.',
+            label: 'צילום דף לדוגמה • שאלון C (קצר)',
+            text: `Hi, my name is Noa and I live in Tel Aviv. i love trips very much and i like going with my school. The trip to the north was very good and very nice and i love nature very much. It was great.`
+          }
+        ]
       }
     };
 
@@ -652,7 +657,8 @@ In conclusion, schools should ban phones so students can focus better and get go
       'prevent', 'reduce', 'reducing', 'require', 'required', 'mandatory', 'flexible',
       'flexibility', 'interaction', 'isolation', 'productivity', 'efficient', 'policy',
       'maintain', 'demonstrate', 'perspective', 'significant', 'undoubtedly', 'ultimately',
-      'convinced', 'opponents', 'proponents', 'distraction', 'distractions', 'concentration'
+      'convinced', 'opponents', 'proponents', 'distraction', 'distractions', 'concentration',
+      'unforgettable', 'experiences', 'definitely', 'closer'
     ];
 
     const CONNECTORS = [
@@ -660,7 +666,7 @@ In conclusion, schools should ban phones so students can focus better and get go
       'in addition', 'on the other hand', 'in conclusion', 'to sum up', 'for instance',
       'for example', 'first', 'firstly', 'second', 'secondly', 'finally', 'although',
       'even though', 'despite', 'in spite of', 'as a result', 'in my opinion', 'to conclude',
-      'whereas', 'while'
+      'whereas', 'while', 'because'
     ];
 
     const SLANG_PATTERNS = [
@@ -692,8 +698,10 @@ In conclusion, schools should ban phones so students can focus better and get go
 
     // ==================== APP STATE ====================
     let state = {
-      view: 'launch', // 'launch' | 'verify' | 'report'
-      role: 'student', // 'student' | 'teacher'
+      module: 'G', // 'G' | 'C'
+      modalModule: 'G',
+      view: 'launch',
+      role: 'student',
       optionalPrompt: '',
       inputMode: 'photo',
       photoDataUrl: null,
@@ -719,7 +727,7 @@ In conclusion, schools should ban phones so students can focus better and get go
       return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
-    function countModuleGWords(text, excludeTitle, excludeLetter) {
+    function countWords(text, excludeTitle, excludeLetter) {
       let lines = text.split(/\n/).map(l => l.trim()).filter(Boolean);
       let excludedNotes = [];
       if (excludeTitle && lines.length > 1) {
@@ -744,7 +752,16 @@ In conclusion, schools should ban phones so students can focus better and get go
       return { count: words.length, excludedNotes };
     }
 
-    function getLengthDeductionG(wordCount) {
+    function getLengthDeduction(wordCount, moduleCode) {
+      if (moduleCode === 'C') {
+        if (wordCount >= 70) return 0;
+        if (wordCount >= 60) return 1;
+        if (wordCount >= 50) return 3;
+        if (wordCount >= 40) return 6;
+        if (wordCount >= 30) return 10;
+        if (wordCount >= 25) return 15;
+        return 30;
+      }
       if (wordCount >= 120) return 0;
       if (wordCount >= 110) return 2;
       if (wordCount >= 100) return 4;
@@ -756,18 +773,20 @@ In conclusion, schools should ban phones so students can focus better and get go
       return 40;
     }
 
-    // ==================== GRADING ENGINE (RUBRIC-STRICT) ====================
-    function gradeEssay(text, optionalPrompt, excludeTitle, excludeLetter) {
-      const { count: wordCount, excludedNotes } = countModuleGWords(text, excludeTitle, excludeLetter);
-      const lengthDeduction = getLengthDeductionG(wordCount);
+    // ==================== GRADING ENGINE (RUBRIC-STRICT G & C) ====================
+    function gradeEssay(text, moduleCode, optionalPrompt, excludeTitle, excludeLetter) {
+      const cfg = MODULE_CONFIG[moduleCode] || MODULE_CONFIG.G;
+      const isC = moduleCode === 'C';
+      const { count: wordCount, excludedNotes } = countWords(text, excludeTitle, excludeLetter);
+      const lengthDeduction = getLengthDeduction(wordCount, moduleCode);
       const lower = text.toLowerCase();
       const paragraphs = text.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
       const sentences = text.split(/(?<=[.!?])\s+|\n+/).map(s => s.trim()).filter(Boolean);
-      const isZeroByLength = wordCount < 50;
+      const isZeroByLength = wordCount < cfg.zeroThreshold;
       const hasCustomTopic = Boolean(optionalPrompt && optionalPrompt.trim().length > 4);
 
-      // 1. Content & Organization (8 pts)
-      let contentScore = 8;
+      // 1. Content & Organization (G: 8, C: 10)
+      let contentScore = isC ? 10 : 8;
       const contentNotes = [];
       const contentWarnings = [];
 
@@ -776,10 +795,10 @@ In conclusion, schools should ban phones so students can focus better and get go
         const promptKws = [...new Set((optionalPrompt.toLowerCase().match(/[a-z]{4,}/g) || []).filter(w => !stopWords.has(w)))];
         const matched = promptKws.filter(kw => new RegExp('\\b' + kw.slice(0, 5), 'i').test(lower));
         if (promptKws.length > 0 && matched.length === 0) {
-          contentScore = 2;
+          contentScore = isC ? 3 : 2;
           contentWarnings.push('החיבור כמעט לא מתייחס לנושא שהוזן.');
         } else if (promptKws.length > 0 && matched.length === 1) {
-          contentScore = Math.min(contentScore, 5);
+          contentScore = Math.min(contentScore, isC ? 7 : 5);
           contentWarnings.push('התייחסות חלקית לנושא שהוזן.');
         } else {
           contentNotes.push('החיבור עונה ישירות על הנושא שהוזן.');
@@ -789,15 +808,17 @@ In conclusion, schools should ban phones so students can focus better and get go
           contentWarnings.push('זוהה משפט שהועתק מילה במילה מההוראה (במחוון מילים אלה לא נספרות).');
         }
       } else {
-        contentNotes.push('נבדק לפי קוהרנטיות פנימית, בהירות עמדה ופיתוח רעיונות (ללא נושא מוגדר מראש).');
+        contentNotes.push('נבדק לפי קוהרנטיות פנימית, בהירות ורצף רעיונות (בדיקה חופשית ללא נושא).');
       }
 
-      const hasOpinion = /\b(in my opinion|i think|i believe|from my perspective|i am convinced|i strongly believe|my view|should|beneficial policy|good idea|bad idea|crucial step)\b/i.test(lower);
-      if (hasOpinion) {
-        contentNotes.push('זוהתה עמדה ברורה ומנומקת.');
-      } else {
-        contentScore = Math.min(contentScore, 6);
-        contentWarnings.push('מומלץ להביע עמדה מפורשת (למשל "In my opinion..." או "I believe...").');
+      if (!isC) {
+        const hasOpinion = /\b(in my opinion|i think|i believe|from my perspective|i am convinced|i strongly believe|my view|should|beneficial policy|good idea|bad idea|crucial step)\b/i.test(lower);
+        if (hasOpinion) {
+          contentNotes.push('זוהתה עמדה ברורה ומנומקת.');
+        } else {
+          contentScore = Math.min(contentScore, 6);
+          contentWarnings.push('מומלץ להביע עמדה מפורשת (למשל "In my opinion..." או "I believe...").');
+        }
       }
 
       let orgPenalty = 0;
@@ -807,49 +828,72 @@ In conclusion, schools should ban phones so students can focus better and get go
       }
       if (/^\s*[-*•\d]+\.\s/m.test(text)) {
         orgPenalty += 2;
-        contentWarnings.push('כתיבה בצורת רשימה במקום פסקאות רציפות.');
+        contentWarnings.push('כתיבה בצורת רשימה במקום טקסט רציף.');
       }
-      if (paragraphs.length < 2) {
-        orgPenalty += 2;
-        contentWarnings.push('אין חלוקה לפסקאות (פתיחה, גוף, סיום).');
-      } else if (paragraphs.length === 2) {
-        orgPenalty += 1;
-        contentWarnings.push('מומלץ לחלק ל-3–4 פסקאות מסודרות.');
+
+      if (!isC) {
+        if (paragraphs.length < 2) {
+          orgPenalty += 2;
+          contentWarnings.push('אין חלוקה לפסקאות (פתיחה, גוף, סיום).');
+        } else if (paragraphs.length === 2) {
+          orgPenalty += 1;
+          contentWarnings.push('מומלץ לחלק ל-3–4 פסקאות מסודרות.');
+        } else {
+          contentNotes.push(`חלוקה ברורה ל-${paragraphs.length} פסקאות.`);
+        }
       } else {
-        contentNotes.push(`חלוקה ברורה ל-${paragraphs.length} פסקאות.`);
-      }
-      orgPenalty = Math.min(orgPenalty, 4);
-      contentScore = Math.max(0, contentScore - orgPenalty);
-
-      // 2. Vocabulary (10 pts)
-      const foundBand3 = [...new Set(BAND3_WORDS.filter(w => new RegExp('\\b' + w + '\\b', 'i').test(lower)))];
-      const foundConnectors = [...new Set(CONNECTORS.filter(c => new RegExp('\\b' + c + '\\b', 'i').test(lower)))];
-      let vocabScore = 6;
-      const vocabNotes = [];
-      const vocabWarnings = [];
-
-      if (foundBand3.length >= 6 && foundConnectors.length >= 3) {
-        vocabScore = 10;
-        vocabNotes.push(`אוצר מילים עשיר (${foundBand3.length} מילות Band 3 ו-${foundConnectors.length} מילות קישור).`);
-      } else if (foundBand3.length >= 3 && foundConnectors.length >= 2) {
-        vocabScore = 8;
-        vocabNotes.push(`שימוש יפה ב-Band 3 (${foundBand3.length}) ובמילות קישור (${foundConnectors.length}).`);
-      } else if (foundBand3.length >= 1 || foundConnectors.length >= 1) {
-        vocabScore = 6;
-        vocabNotes.push('אוצר מילים בסיסי ותקין — חסר עושר של Band 3.');
-      } else {
-        vocabScore = 4;
-        vocabWarnings.push('לא זוהו מילות Band 3 או מילות קישור מתקדמות.');
+        contentNotes.push('ארגון תקין (בשאלון C גם פסקה אחת רציפה היא תקינה לחלוטין).');
       }
 
+      // Check repeated ideas (e.g., "very good and very nice" / "love ... like")
       const repeatedWords = [];
-      ['very', 'much', 'good', 'nice', 'big', 'thing', 'things', 'bad'].forEach(w => {
+      ['very', 'much', 'good', 'nice', 'big', 'thing', 'things', 'bad', 'love'].forEach(w => {
         const m = lower.match(new RegExp('\\b' + w + '\\b', 'g')) || [];
         if (m.length >= 3) repeatedWords.push({ word: w, count: m.length });
       });
+      if (isC && repeatedWords.length > 0 && wordCount < 60) {
+        orgPenalty += 1;
+        contentWarnings.push('חזרה על אותו רעיון במילים דומות (סעיף הורדה של 1–3 נק\' בשאלון C).');
+      }
+
+      orgPenalty = Math.min(orgPenalty, isC ? 4 : 4);
+      contentScore = Math.max(0, contentScore - orgPenalty);
+
+      // 2. Vocabulary (G: 10, C: 8)
+      const foundBand3 = [...new Set(BAND3_WORDS.filter(w => new RegExp('\\b' + w + '\\b', 'i').test(lower)))];
+      const foundConnectors = [...new Set(CONNECTORS.filter(c => new RegExp('\\b' + c + '\\b', 'i').test(lower)))];
+      const vocabMax = isC ? 8 : 10;
+      let vocabScore = isC ? 8 : 6;
+      const vocabNotes = [];
+      const vocabWarnings = [];
+
+      if (isC) {
+        if (foundBand3.length >= 2 || foundConnectors.length >= 2) {
+          vocabScore = 8;
+          vocabNotes.push('שימוש נכון ומגוון במילים וצירופי לשון המתאימים לרמת 4 יח"ל.');
+        } else {
+          vocabScore = 6;
+          vocabNotes.push('אוצר מילים בסיסי ותקין — ניתן להעשיר בצירופים (phrasal verbs / collocations).');
+        }
+      } else {
+        if (foundBand3.length >= 6 && foundConnectors.length >= 3) {
+          vocabScore = 10;
+          vocabNotes.push(`אוצר מילים עשיר (${foundBand3.length} מילות Band 3 ו-${foundConnectors.length} מילות קישור).`);
+        } else if (foundBand3.length >= 3 && foundConnectors.length >= 2) {
+          vocabScore = 8;
+          vocabNotes.push(`שימוש יפה ב-Band 3 (${foundBand3.length}) ובמילות קישור (${foundConnectors.length}).`);
+        } else if (foundBand3.length >= 1 || foundConnectors.length >= 1) {
+          vocabScore = 6;
+          vocabNotes.push('אוצר מילים בסיסי ותקין — חסר עושר של Band 3.');
+        } else {
+          vocabScore = 4;
+          vocabWarnings.push('לא זוהו מילות Band 3 או מילות קישור מתקדמות.');
+        }
+      }
+
       if (repeatedWords.length > 0) {
         vocabScore = Math.max(0, Math.round(vocabScore - Math.min(3, repeatedWords.length * 1.5)));
-        vocabWarnings.push(`חזרתיות (${repeatedWords.map(r => `"${r.word}" ×${r.count}`).join(', ')}) — הורדה לפי המחוון.`);
+        vocabWarnings.push(`חזרתיות (${repeatedWords.map(r => `"${r.word}" ×${r.count}`).join(', ')}) — הורדה של עד 3 נק' לפי המחוון.`);
       }
 
       const foundSlang = [];
@@ -859,13 +903,13 @@ In conclusion, schools should ban phones so students can focus better and get go
         vocabWarnings.push(`סלנג/קיצורים (${foundSlang.join(', ')}) — עד 3- נק' במחוון.`);
       }
 
-      // 3. Language Use (16 pts)
+      // 3. Language Use (G: 16, C: 8)
       const advDetected = [];
       const advPatterns = [
         { name: 'Passive Voice', regex: /\b(is|are|was|were|be|been|being)\s+(allowed|banned|required|encouraged|used|created|provided|distracted|considered|expected|affected|made|done|given|seen|shown|taken|written|found|known)\b/i },
         { name: 'Conditional', regex: /\bif\b[^.!?]{4,60}\b(will|would|could|might|can)\b/i },
         { name: 'Relative Clause', regex: /,\s*(which|who|whose)\b|\b(that|which|who)\s+(significantly|constantly|strengthens|improves|encourages|makes|helps|allows|prevents|reduces|creates|provides|is|are|was|were|can|will)\b/i },
-        { name: 'Perfect Tense', regex: /\b(have|has|had)\s+(become|decided|been|seen|made|done|shown|grown|changed|created|improved|reduced|found|learned|experienced)\b/i },
+        { name: 'Perfect Tense', regex: /\b(have|has|had)\s+(become|decided|been|seen|made|done|shown|grown|changed|created|improved|reduced|found|learned|experienced|ever had)\b/i },
         { name: 'Gerund Subject', regex: /(^|[.!?]\s+|,\s+)(banning|reducing|limiting|using|volunteering|studying|learning|reading|writing|spending|allowing|encouraging|creating)\s+[a-z]+/im },
         { name: 'Contrast Clause', regex: /\b(although|even though|whereas|despite|in spite of|not only)\b/i }
       ];
@@ -874,20 +918,31 @@ In conclusion, schools should ban phones so students can focus better and get go
         if (m) advDetected.push({ name: ap.name, snippet: m[0].trim() });
       });
 
-      let langScore = 16;
+      const langMax = isC ? 8 : 16;
+      let langScore = langMax;
       const langNotes = [];
       const langWarnings = [];
-      if (advDetected.length >= 3) {
-        langNotes.push(`נמצאו ${advDetected.length} מבנים מתקדמים מגוונים (עומד בדרישת 3+).`);
-      } else if (advDetected.length === 2) {
-        langScore -= 2;
-        langWarnings.push('נמצאו 2 מבנים מתקדמים — מומלץ להוסיף לפחות עוד אחד.');
-      } else if (advDetected.length === 1) {
-        langScore -= 4;
-        langWarnings.push('נמצא מבנה מתקדם אחד בלבד (נדרשים לפחות 3).');
+
+      if (isC) {
+        // Module C: NO penalty for missing advanced structures; bonus credit if used!
+        if (advDetected.length >= 1) {
+          langNotes.push(`שימוש יפה במבנים מתקדמים (${advDetected.map(a => a.name).join(', ')}) — מעניק קרדיט לפי המחוון.`);
+        } else {
+          langNotes.push('שימוש בזמנים בסיסיים (בשאלון C אין חובה למבנים מתקדמים).');
+        }
       } else {
-        langScore -= 6;
-        langWarnings.push('אין מבנים מתקדמים כלל — הורדה של עד 6 נק\' גם באנגלית בסיסית תקינה.');
+        if (advDetected.length >= 3) {
+          langNotes.push(`נמצאו ${advDetected.length} מבנים מתקדמים מגוונים (עומד בדרישת 3+).`);
+        } else if (advDetected.length === 2) {
+          langScore -= 2;
+          langWarnings.push('נמצאו 2 מבנים מתקדמים — מומלץ להוסיף לפחות עוד אחד.');
+        } else if (advDetected.length === 1) {
+          langScore -= 4;
+          langWarnings.push('נמצא מבנה מתקדם אחד בלבד (נדרשים לפחות 3).');
+        } else {
+          langScore -= 6;
+          langWarnings.push('אין מבנים מתקדמים כלל — הורדה של עד 6 נק\' גם באנגלית בסיסית תקינה.');
+        }
       }
 
       let grammarErrors = 0;
@@ -895,17 +950,22 @@ In conclusion, schools should ban phones so students can focus better and get go
         grammarErrors++;
         langWarnings.push('אי-התאמה בין נושא לפועל (Subject-Verb Agreement).');
       }
+      if (/\b(last year|yesterday|last month|last week)\b[^.!?]{0,40}\b(my class|i|we|they)\s+(go|come|see|eat|take)\b/i.test(text)) {
+        grammarErrors++;
+        langWarnings.push('שימוש בהווה במקום עבר פשוט (Past Simple).');
+      }
       if (/\b(many|some|most|two|three)\s+(student|school|phone|kid|friend|teacher|people\s+is)\b/i.test(text)) {
         grammarErrors++;
         langWarnings.push('שגיאת יחיד/רבים (Singular/Plural).');
       }
-      if (/\b(in the break|in google|in the class)\b/i.test(text)) {
+      if (/\b(in the break|in google|in the class|in the night)\b/i.test(text)) {
         grammarErrors++;
-        langWarnings.push('שימוש לא מדויק במילות יחס (למשל "during the break" / "on Google").');
+        langWarnings.push('שימוש לא מדויק במילות יחס (למשל "at night" / "during the break" / "on Google").');
       }
-      langScore = Math.max(0, langScore - grammarErrors * 2);
+      langScore = Math.max(0, langScore - grammarErrors * (isC ? 1 : 2));
 
-      // 4. Mechanics (6 pts)
+      // 4. Mechanics (G: 6, C: 4)
+      const mechMax = isC ? 4 : 6;
       const foundMisspellings = [];
       (text.match(/\b[A-Za-z']+\b/g) || []).forEach(w => {
         const lw = w.toLowerCase();
@@ -913,10 +973,11 @@ In conclusion, schools should ban phones so students can focus better and get go
       });
       const mechNotes = [];
       const mechWarnings = [];
-      const spellingDeduction = Math.min(3, Math.ceil(foundMisspellings.length * 0.8));
+      const maxSpellCap = isC ? 2 : 3;
+      const spellingDeduction = Math.min(maxSpellCap, Math.ceil(foundMisspellings.length * 0.7));
       if (foundMisspellings.length > 0) {
         const uniqueWrong = [...new Set(foundMisspellings.map(m => `${m.wrong} → ${m.right}`))];
-        mechWarnings.push(`שגיאות כתיב (${uniqueWrong.slice(0, 5).join(', ')}) — הורדה של ${spellingDeduction} נק' (תקרת 3 נק' לאיות בלבד).`);
+        mechWarnings.push(`שגיאות כתיב (${uniqueWrong.slice(0, 5).join(', ')}) — הורדה של ${spellingDeduction} נק' (תקרת ${maxSpellCap} נק' לאיות בלבד).`);
       } else {
         mechNotes.push('איות נקי ומדויק.');
       }
@@ -932,29 +993,31 @@ In conclusion, schools should ban phones so students can focus better and get go
         return wc > 34 || andCount >= 3 || /,\s*(also|but then|so then)\s+/i.test(s);
       });
       if (runOns.length > 0) {
-        otherMechDed += Math.min(2, runOns.length);
+        otherMechDed += Math.min(isC ? 1 : 2, runOns.length);
         mechWarnings.push(`זוהו ${runOns.length} משפטי Run-on ארוכים ללא פיסוק מתאים.`);
       }
-      if (paragraphs.length < 2) otherMechDed += 1;
+      // Paragraphing penalty ONLY in Module G (explicitly forbidden in Module C!)
+      if (!isC && paragraphs.length < 2) otherMechDed += 1;
 
-      const mechScore = Math.max(0, 6 - spellingDeduction - otherMechDed);
+      const mechScore = Math.max(0, mechMax - spellingDeduction - otherMechDed);
       if (otherMechDed === 0 && foundMisspellings.length === 0) {
-        mechNotes.push('פיסוק, אותיות גדולות ופסקאות תקינים ללא Run-on.');
+        mechNotes.push(isC ? 'פיסוק ואותיות גדולות תקינים ללא Run-on.' : 'פיסוק, אותיות גדולות ופסקאות תקינים ללא Run-on.');
       }
 
+      // Upgrades
       const upgrades = [];
       if (lengthDeduction > 0) {
-        const needed = Math.max(0, 120 - wordCount);
+        const needed = Math.max(0, cfg.minTarget - wordCount);
         upgrades.push({
           tag: `+${lengthDeduction} נק' מיידית`,
           color: 'rose',
-          title: `השלם ל-120 מילים לפחות (חסרות ${needed} מילים)`,
+          title: `השלם ל-${cfg.minTarget} מילים לפחות (חסרות ${needed} מילים)`,
           desc: isZeroByLength
-            ? 'מתחת ל-50 מילים החיבור מקבל 0 אוטומטית לפי סעיף 3 במחוון.'
-            : `כרגע יורדות ${lengthDeduction} נקודות רק על אורך (${wordCount} מילים). תוספת של 2–3 משפטים מבטלת את הקנס.`
+            ? `מתחת ל-${cfg.zeroThreshold} מילים החיבור מקבל 0 אוטומטית לפי סעיף 3 במחוון.`
+            : `כרגע יורדות ${lengthDeduction} נקודות רק על אורך (${wordCount} מילים). תוספת של 1–3 משפטים מבטלת את הקנס.`
         });
       }
-      if (advDetected.length < 3) {
+      if (!isC && advDetected.length < 3) {
         upgrades.push({
           tag: 'Language Use (עד +6 נק\')',
           color: 'sky',
@@ -964,27 +1027,37 @@ In conclusion, schools should ban phones so students can focus better and get go
           after: 'If phones were banned during lessons, students would be encouraged to focus, which would improve their grades.'
         });
       }
-      if (foundBand3.length < 5 || repeatedWords.length > 0 || foundSlang.length > 0) {
+      if (isC && grammarErrors > 0) {
         upgrades.push({
-          tag: 'Vocabulary (עד +4 נק\')',
+          tag: 'Language Use (עד +3 נק\')',
+          color: 'sky',
+          title: 'הקפד על זמנים בסיסיים (עבר/הווה) ומילות יחס',
+          desc: 'כשמתארים אירוע בעבר, הקפד להשתמש בעבר פשוט (went, swam) ולא בהווה.',
+          before: 'Last year my class go on a trip and in the night we walked.',
+          after: 'Last year my class went on a trip, and at night we walked.'
+        });
+      }
+      if ((!isC && foundBand3.length < 5) || repeatedWords.length > 0 || foundSlang.length > 0) {
+        upgrades.push({
+          tag: `Vocabulary (עד +${isC ? 3 : 4} נק')`,
           color: 'emerald',
-          title: 'שדרג מילים בסיסיות ל-Band 3 והסר סלנג',
-          desc: 'הימנע מחזרות על very / good / big ומקיצורים כמו BTW או alot.',
-          before: 'This is a very good idea and a very big problem.',
-          after: 'This is a beneficial policy that addresses a significant challenge.'
+          title: isC ? 'החלף חזרות וסלנג בצירופים טבעיים' : 'שדרג מילים בסיסיות ל-Band 3 והסר סלנג',
+          desc: 'הימנע מחזרות על very / good / nice ומקיצורים כמו BTW או alot.',
+          before: isC ? 'It was a very good trip and we had alot of fun.' : 'This is a very good idea and a very big problem.',
+          after: isC ? 'It was an unforgettable trip, and we had a wonderful time.' : 'This is a beneficial policy that addresses a significant challenge.'
         });
       }
       if (orgPenalty > 0) {
         upgrades.push({
-          tag: 'Content & Org (עד +4 נק\')',
+          tag: 'Content & Org',
           color: 'amber',
-          title: 'חלק ל-3–4 פסקאות ללא פתיחת היכרות',
-          desc: 'פתיחה עם עמדה ברורה, 1–2 פסקאות גוף עם נימוק ודוגמה, ופסקת סיום קצרה.'
+          title: isC ? 'הימנע מפתיחת היכרות וחזרה על אותו רעיון' : 'חלק ל-3–4 פסקאות ללא פתיחת היכרות',
+          desc: isC ? 'גש ישר לנושא המטלה ואל תחזור על אותו משפט במילים שונות.' : 'פתיחה עם עמדה ברורה, 1–2 פסקאות גוף עם נימוק ודוגמה, ופסקת סיום קצרה.'
         });
       }
       if (foundMisspellings.length > 0) {
         upgrades.push({
-          tag: 'Mechanics (עד +3 נק\')',
+          tag: `Mechanics (עד +${maxSpellCap} נק')`,
           color: 'violet',
           title: 'תיקון שגיאות כתיב חוזרות',
           desc: `תקן לפני ההגשה: ${[...new Set(foundMisspellings.map(m => `${m.wrong} ← ${m.right}`))].slice(0, 5).join(' | ')}.`
@@ -995,21 +1068,22 @@ In conclusion, schools should ban phones so students can focus better and get go
           tag: 'רמת מצוינות',
           color: 'emerald',
           title: 'חיבור חזק מאוד — מוכן לבגרות!',
-          desc: 'עומד באורך, מכיל 3+ מבנים מתקדמים ואוצר מילים עשיר. שמור על המבנה הזה גם בבחינה.'
+          desc: `עומד במלוא דרישות שאלון ${moduleCode} (${cfg.targetRange} מילים) ובאנגלית מדויקת.`
         });
       }
 
       const criteria = [
-        { key: 'content', title: 'Content & Organization', heTitle: 'תוכן וארגון', score: contentScore, max: 8, notes: contentNotes, warnings: contentWarnings },
-        { key: 'vocab', title: 'Vocabulary', heTitle: 'אוצר מילים', score: vocabScore, max: 10, notes: vocabNotes, warnings: vocabWarnings },
-        { key: 'lang', title: 'Language Use', heTitle: 'שימוש בשפה', score: langScore, max: 16, notes: langNotes, warnings: langWarnings },
-        { key: 'mech', title: 'Mechanics', heTitle: 'איות ומכניקה', score: mechScore, max: 6, notes: mechNotes, warnings: mechWarnings }
+        { key: 'content', title: 'Content & Organization', heTitle: 'תוכן וארגון', score: contentScore, max: isC ? 10 : 8, notes: contentNotes, warnings: contentWarnings },
+        { key: 'vocab', title: 'Vocabulary', heTitle: 'אוצר מילים', score: vocabScore, max: vocabMax, notes: vocabNotes, warnings: vocabWarnings },
+        { key: 'lang', title: 'Language Use', heTitle: 'שימוש בשפה', score: langScore, max: langMax, notes: langNotes, warnings: langWarnings },
+        { key: 'mech', title: 'Mechanics', heTitle: 'איות ומכניקה', score: mechScore, max: mechMax, notes: mechNotes, warnings: mechWarnings }
       ];
 
       const meritTotal = criteria.reduce((s, c) => s + c.score, 0);
       const finalScore = isZeroByLength ? 0 : Math.max(0, meritTotal - lengthDeduction);
 
       return {
+        moduleCode, maxTotal: cfg.maxTotal,
         wordCount, excludedNotes, lengthDeduction, isZeroByLength, hasCustomTopic,
         meritTotal, finalScore, criteria, foundBand3, foundConnectors,
         advDetected, repeatedWords, foundSlang, foundMisspellings, upgrades, rawText: text
@@ -1044,14 +1118,106 @@ In conclusion, schools should ban phones so students can focus better and get go
       }
       if (filter === 'all' || filter === 'band3') {
         [...report.foundBand3, ...report.foundConnectors].sort((a, b) => b.length - a.length).forEach(w => {
-          addReplacement(new RegExp('\\b' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'gi'), 'hl-band3', 'Band 3 / מילת קישור');
+          addReplacement(new RegExp('\\b' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'gi'), 'hl-band3', 'אוצר מילים / מילת קישור');
         });
       }
       tokens.forEach((snippet, idx) => { html = html.replace(`@@HL_${idx}@@`, snippet); });
       return html;
     }
 
-    // ==================== VIEW MANAGEMENT & RENDERING ====================
+    // ==================== MODULE SWITCHING & UI SYNC ====================
+    function setModule(mod) {
+      state.module = mod;
+      const cfg = MODULE_CONFIG[mod];
+      const isG = mod === 'G';
+
+      // Top badge & hero max pts
+      document.getElementById('header-units-badge').textContent = cfg.unitsLabel;
+      document.getElementById('hero-max-pts').textContent = cfg.maxTotal;
+      document.getElementById('dropzone-sub').textContent = `תומך בכתב יד על דף מחברת / דפדפת • שאלון ${mod} (${cfg.targetRange} מילים)`;
+      document.getElementById('direct-essay-input').placeholder = `Paste or type any Module ${mod} English essay here (${cfg.targetRange} words)...`;
+      document.getElementById('samples-heading').textContent = `או שגר דוגמה חיה לשאלון ${mod} בלחיצה:`;
+
+      // Module Selector Buttons
+      const btnG = document.getElementById('mod-btn-G');
+      const btnC = document.getElementById('mod-btn-C');
+      if (isG) {
+        btnG.className = 'text-right p-3.5 sm:p-4 rounded-2xl border-2 border-lime-400 bg-lime-400/10 transition flex items-center justify-between gap-2 shadow-lg shadow-lime-400/10';
+        btnG.querySelector('i').setAttribute('data-lucide', 'check-circle-2');
+        btnG.querySelector('i').className = 'w-5 h-5 text-lime-400 shrink-0';
+        btnC.className = 'text-right p-3.5 sm:p-4 rounded-2xl border border-slate-800 bg-slate-900/70 hover:border-cyan-400/60 transition flex items-center justify-between gap-2';
+        btnC.querySelector('i').setAttribute('data-lucide', 'circle');
+        btnC.querySelector('i').className = 'w-5 h-5 text-slate-600 shrink-0';
+      } else {
+        btnC.className = 'text-right p-3.5 sm:p-4 rounded-2xl border-2 border-cyan-400 bg-cyan-400/10 transition flex items-center justify-between gap-2 shadow-lg shadow-cyan-400/10';
+        btnC.querySelector('i').setAttribute('data-lucide', 'check-circle-2');
+        btnC.querySelector('i').className = 'w-5 h-5 text-cyan-400 shrink-0';
+        btnG.className = 'text-right p-3.5 sm:p-4 rounded-2xl border border-slate-800 bg-slate-900/70 hover:border-lime-400/60 transition flex items-center justify-between gap-2';
+        btnG.querySelector('i').setAttribute('data-lucide', 'circle');
+        btnG.querySelector('i').className = 'w-5 h-5 text-slate-600 shrink-0';
+      }
+
+      // Render Samples
+      document.getElementById('samples-grid').innerHTML = cfg.samples.map(s => `
+        <button type="button" data-sample-key="${s.key}" class="sample-btn text-right p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 ${s.hoverClass} transition group">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="font-bold text-sm text-white ${s.titleHover}">${s.title}</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-md ${s.badgeClass}">${s.badge}</span>
+          </div>
+          <p class="text-[11px] text-slate-400 leading-relaxed">${s.desc}</p>
+        </button>
+      `).join('');
+
+      document.querySelectorAll('.sample-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sample = cfg.samples.find(s => s.key === btn.dataset.sampleKey);
+          if (!sample) return;
+          state.photoDataUrl = null;
+          state.photoLabel = sample.label;
+          state.essayText = sample.text;
+          openVerifyView();
+        });
+      });
+
+      // Render Quick Prompts
+      document.getElementById('quick-prompts-row').innerHTML = `
+        <span class="text-slate-500 self-center ml-1">או בחר מהיר (${mod}):</span>
+        ${cfg.quickPrompts.map(qp => `<button type="button" data-quick-prompt="${escapeHtml(qp.text)}" class="quick-prompt-chip px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-violet-600/30 text-slate-300 border border-slate-700 transition">${qp.label}</button>`).join('')}
+        <button type="button" id="btn-clear-topic" class="px-2.5 py-1 rounded-lg text-rose-400 hover:bg-rose-500/10 transition">נקה</button>
+      `;
+      document.querySelectorAll('.quick-prompt-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('optional-prompt-input').value = btn.dataset.quickPrompt;
+          state.optionalPrompt = btn.dataset.quickPrompt;
+          showToast('נושא החיבור הוזן (אופציונלי)');
+        });
+      });
+      document.getElementById('btn-clear-topic').addEventListener('click', () => {
+        document.getElementById('optional-prompt-input').value = '';
+        state.optionalPrompt = '';
+      });
+
+      // Render Value Pills
+      document.getElementById('value-pills-grid').innerHTML = isG ? `
+        <div class="glass-card rounded-2xl p-3"><div class="font-black text-lime-400 text-base">40 נק'</div><div class="text-slate-400 mt-0.5">4 קריטריוני המחוון</div></div>
+        <div class="glass-card rounded-2xl p-3"><div class="font-black text-violet-400 text-base">3+ מבנים</div><div class="text-slate-400 mt-0.5">דרישת Language Use</div></div>
+        <div class="glass-card rounded-2xl p-3"><div class="font-black text-cyan-400 text-base">120–140</div><div class="text-slate-400 mt-0.5">טבלת אורך אוטומטית</div></div>
+        <div class="glass-card rounded-2xl p-3"><div class="font-black text-amber-400 text-base">Band 3</div><div class="text-slate-400 mt-0.5">אוצר מילים וקישור</div></div>
+      ` : `
+        <div class="glass-card rounded-2xl p-3"><div class="font-black text-cyan-400 text-base">30 נק'</div><div class="text-slate-400 mt-0.5">4 קריטריוני שאלון C</div></div>
+        <div class="glass-card rounded-2xl p-3"><div class="font-black text-lime-400 text-base">70–90</div><div class="text-slate-400 mt-0.5">טבלת אורך אוטומטית</div></div>
+        <div class="glass-card rounded-2xl p-3"><div class="font-black text-violet-400 text-base">פסקה אחת</div><div class="text-slate-400 mt-0.5">ללא קנס על פסקאות</div></div>
+        <div class="glass-card rounded-2xl p-3"><div class="font-black text-amber-400 text-base">בונוס</div><div class="text-slate-400 mt-0.5">על מבנים מתקדמים</div></div>
+      `;
+
+      // Update direct counter text if typed
+      const directVal = document.getElementById('direct-essay-input').value;
+      const { count } = countWords(directVal, true, true);
+      document.getElementById('direct-word-counter').textContent = `${count} מילים (יעד: ${cfg.targetRange})`;
+
+      if (window.lucide) lucide.createIcons();
+    }
+
     function setView(viewName) {
       state.view = viewName;
       ['launch', 'verify', 'report'].forEach(v => {
@@ -1091,15 +1257,16 @@ In conclusion, schools should ban phones so students can focus better and get go
     }
 
     function updateOcrWordStatus() {
+      const cfg = MODULE_CONFIG[state.module];
       const text = document.getElementById('ocr-textarea').value;
       state.essayText = text;
-      const { count, excludedNotes } = countModuleGWords(text, state.excludeTitle, state.excludeLetter);
-      const ded = getLengthDeductionG(count);
+      const { count, excludedNotes } = countWords(text, state.excludeTitle, state.excludeLetter);
+      const ded = getLengthDeduction(count, state.module);
 
       const badge = document.getElementById('ocr-word-badge');
       badge.textContent = `${count} מילים`;
       const bar = document.getElementById('word-ruler-bar');
-      const pct = Math.min(100, Math.round((count / 140) * 100));
+      const pct = Math.min(100, Math.round((count / cfg.maxTarget) * 100));
       bar.style.width = `${pct}%`;
 
       const penText = document.getElementById('ocr-length-penalty-text');
@@ -1109,10 +1276,10 @@ In conclusion, schools should ban phones so students can focus better and get go
         bar.className = 'h-full bg-lime-400 rounded-full transition-all duration-300';
         penText.textContent = `טווח מושלם! ללא הורדת אורך${exclStr}`;
         penText.className = 'font-bold text-lime-400';
-      } else if (ded === 40) {
+      } else if (ded === cfg.maxTotal) {
         badge.className = 'text-xs font-black px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30';
         bar.className = 'h-full bg-rose-500 rounded-full transition-all duration-300';
-        penText.textContent = `מתחת ל-50 מילים: פסילה (0)${exclStr}`;
+        penText.textContent = `מתחת ל-${cfg.zeroThreshold} מילים: פסילה (0)${exclStr}`;
         penText.className = 'font-bold text-rose-400';
       } else {
         badge.className = 'text-xs font-black px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30';
@@ -1123,6 +1290,10 @@ In conclusion, schools should ban phones so students can focus better and get go
     }
 
     function openVerifyView() {
+      const cfg = MODULE_CONFIG[state.module];
+      document.getElementById('verify-sub-badge').textContent = `שלב אימות מהיר • שאלון ${state.module} (${cfg.maxTotal} נק')`;
+      document.getElementById('ocr-ruler-label').textContent = `מד אורך רשמי (יעד: ${cfg.targetRange} מילים)`;
+      document.getElementById('btn-run-grade-text').textContent = `שגר לבדיקה לפי מחוון ${state.module}`;
       document.getElementById('ocr-textarea').value = state.essayText;
       document.getElementById('preview-source-label').innerHTML = `<i data-lucide="image" class="w-4 h-4 text-violet-400"></i><span>${escapeHtml(state.photoLabel || 'צילום הדף')}</span>`;
       renderPhotoInto(document.getElementById('photo-preview-container'));
@@ -1150,10 +1321,10 @@ In conclusion, schools should ban phones so students can focus better and get go
 
     async function runGradingWithLoader(text) {
       const loader = document.getElementById('grading-loader');
-      const loaderTitle = loader.querySelector('h3');
-      const loaderSub = loader.querySelector('p');
-      if (loaderTitle) loaderTitle.textContent = 'מריץ בדיקה לפי מחוון G...';
-      if (loaderSub) loaderSub.textContent = 'מזהה מבנים מתקדמים, מילות Band 3, איות וטבלת אורך';
+      document.getElementById('loader-title').textContent = `מריץ בדיקה לפי מחוון ${state.module}...`;
+      document.getElementById('loader-sub').textContent = state.module === 'C'
+        ? 'מנתח תוכן, שפה, איות וטבלת אורך של 4 יח"ל (30 נק\')'
+        : 'מזהה מבנים מתקדמים, מילות Band 3, איות וטבלת אורך (40 נק\')';
       loader.classList.remove('hidden');
 
       try {
@@ -1162,6 +1333,7 @@ In conclusion, schools should ban phones so students can focus better and get go
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             text,
+            module: state.module,
             optionalPrompt: state.optionalPrompt,
             excludeTitle: state.excludeTitle,
             excludeLetter: state.excludeLetter
@@ -1174,8 +1346,7 @@ In conclusion, schools should ban phones so students can focus better and get go
         renderReport(report);
         setView('report');
       } catch (err) {
-        // Fallback to local engine if opened offline without Vercel backend
-        const report = gradeEssay(text, state.optionalPrompt, state.excludeTitle, state.excludeLetter);
+        const report = gradeEssay(text, state.module, state.optionalPrompt, state.excludeTitle, state.excludeLetter);
         loader.classList.add('hidden');
         state.showReportPhoto = false;
         renderReport(report);
@@ -1195,17 +1366,21 @@ In conclusion, schools should ban phones so students can focus better and get go
     function renderReport(report) {
       state.lastReport = report;
       const isTeacher = state.role === 'teacher';
+      const isC = report.moduleCode === 'C';
+      const maxTotal = report.maxTotal || (isC ? 30 : 40);
+      const cfg = MODULE_CONFIG[report.moduleCode || 'G'];
       document.getElementById('teacher-toolbar').classList.toggle('hidden', !isTeacher);
 
       // Score gauge
-      const pct = Math.round((report.finalScore / 40) * 100);
+      const pct = Math.round((report.finalScore / maxTotal) * 100);
       const circumference = 326.7;
-      const offset = circumference - (report.finalScore / 40) * circumference;
+      const offset = circumference - (report.finalScore / maxTotal) * circumference;
       const ring = document.getElementById('score-ring-arc');
       ring.style.strokeDashoffset = offset;
-      ring.style.stroke = report.finalScore >= 33 ? '#a3e635' : report.finalScore >= 24 ? '#fbbf24' : '#fb7185';
+      ring.style.stroke = pct >= 82 ? '#a3e635' : pct >= 60 ? '#fbbf24' : '#fb7185';
 
       document.getElementById('res-final-score').textContent = report.finalScore;
+      document.getElementById('res-max-score').textContent = `/${maxTotal}`;
       document.getElementById('res-percent-label').textContent = `${pct}%`;
 
       const verdictBadge = document.getElementById('res-verdict-badge');
@@ -1213,20 +1388,22 @@ In conclusion, schools should ban phones so students can focus better and get go
       const summary = document.getElementById('res-summary');
 
       if (report.isZeroByLength) {
-        verdictBadge.textContent = 'פסילה על אורך (<50 מילים)';
+        verdictBadge.textContent = `פסילה על אורך (<${cfg.zeroThreshold} מילים)`;
         verdictBadge.className = 'mt-3 px-3 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30';
-        headline.textContent = 'החיבור קצר מ-50 מילים — 0 נקודות לפי סעיף 3';
-        summary.textContent = 'חובה לכתוב לפחות 50 מילים (והיעד הוא 120–140). הוסף 2 פסקאות קצרות ובדוק שוב.';
-      } else if (report.finalScore >= 34) {
-        verdictBadge.textContent = 'רמת 5 יח"ל מצוינת';
+        headline.textContent = `החיבור קצר מ-${cfg.zeroThreshold} מילים — 0 נקודות לפי סעיף 3`;
+        summary.textContent = `חובה לכתוב לפחות ${cfg.zeroThreshold} מילים (והיעד הוא ${cfg.targetRange}). הוסף מספר משפטים ובדוק שוב.`;
+      } else if (pct >= 85) {
+        verdictBadge.textContent = isC ? 'רמת 4 יח"ל מצוינת' : 'רמת 5 יח"ל מצוינת';
         verdictBadge.className = 'mt-3 px-3 py-1 rounded-full text-xs font-bold bg-lime-400/15 text-lime-300 border border-lime-400/30';
-        headline.textContent = isTeacher ? 'חיבור מצוין — עומד במלוא דרישות שאלון G' : 'וואו! חיבור חזק מאוד שמוכן לבגרות';
-        summary.textContent = 'שילוב יפה של אוצר מילים Band 3, מבנים דקדוקיים מתקדמים וארגון קוהרנטי.';
-      } else if (report.finalScore >= 24) {
+        headline.textContent = isTeacher ? `חיבור מצוין — עומד במלוא דרישות שאלון ${report.moduleCode}` : 'וואו! חיבור חזק מאוד שמוכן לבגרות';
+        summary.textContent = isC
+          ? 'שילוב נקי של אוצר מילים מתאים, שפה תקנית וארגון ברור.'
+          : 'שילוב יפה של אוצר מילים Band 3, מבנים דקדוקיים מתקדמים וארגון קוהרנטי.';
+      } else if (pct >= 60) {
         verdictBadge.textContent = 'בסיס טוב • פוטנציאל קפיצה גבוה';
         verdictBadge.className = 'mt-3 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30';
-        headline.textContent = isTeacher ? 'חיבור בינוני — איבוד נקודות על אורך או מבנים' : 'בסיס טוב, ויש כאן 8–10 נקודות קלות להרמה';
-        summary.textContent = 'תיקון ממוקד של אורך, הוספת מבנים מתקדמים והסרת סלנג/חזרתיות יקפיצו מיד את הציון.';
+        headline.textContent = isTeacher ? 'חיבור בינוני — איבוד נקודות על אורך, איות או שפה' : 'בסיס טוב, ויש כאן נקודות קלות להרמה';
+        summary.textContent = 'תיקון ממוקד של אורך, שגיאות כתיב והסרת סלנג/חזרתיות יקפיצו מיד את הציון.';
       } else {
         verdictBadge.textContent = 'דורש תיקון יסודי';
         verdictBadge.className = 'mt-3 px-3 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30';
@@ -1234,7 +1411,8 @@ In conclusion, schools should ban phones so students can focus better and get go
         summary.textContent = 'עבור על הצעדים למטה לפי הסדר — קודם משלימים אורך ומבנה, ואז משדרגים שפה.';
       }
 
-      document.getElementById('res-words-pill').textContent = `${report.wordCount} מילים`;
+      document.getElementById('res-module-pill').textContent = isC ? 'שאלון C (4 יח"ל)' : 'שאלון G (5 יח"ל)';
+      document.getElementById('res-words-pill').textContent = `${report.wordCount} מילים (יעד: ${cfg.targetRange})`;
       const lenPill = document.getElementById('res-length-deduction-pill');
       if (report.lengthDeduction === 0) {
         lenPill.textContent = 'אורך תקין (0-)';
@@ -1243,11 +1421,16 @@ In conclusion, schools should ban phones so students can focus better and get go
         lenPill.textContent = `קנס אורך: -${report.lengthDeduction}`;
         lenPill.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30';
       }
-      document.getElementById('res-topic-mode-pill').textContent = report.hasCustomTopic ? 'נבדק מול נושא מוגדר' : 'בדיקה ישירה (ללא נושא)';
-      document.getElementById('res-merit-math').textContent = `איכות ${report.meritTotal}/40  −  אורך ${report.lengthDeduction}  =  סופי ${report.finalScore}/40`;
+      document.getElementById('res-topic-mode-pill').textContent = report.hasCustomTopic ? 'נבדק מול נושא מוגדר' : 'בדיקה חופשית (ללא נושא)';
+      document.getElementById('res-merit-math').textContent = `איכות ${report.meritTotal}/${maxTotal}  −  אורך ${report.lengthDeduction}  =  סופי ${report.finalScore}/${maxTotal}`;
 
       // Quick Rule Checklist Pills
-      const pills = [
+      const pills = isC ? [
+        { ok: report.lengthDeduction === 0, label: '70+ מילים' },
+        { ok: report.foundMisspellings.length === 0, label: report.foundMisspellings.length === 0 ? 'איות נקי' : `${report.foundMisspellings.length} שגיאות כתיב` },
+        { ok: report.advDetected.length >= 1, label: report.advDetected.length >= 1 ? `בונוס מבנה (${report.advDetected.length})` : 'ללא מבנה מתקדם' },
+        { ok: report.foundSlang.length === 0, label: report.foundSlang.length === 0 ? 'ללא סלנג' : 'זוהה סלנג' }
+      ] : [
         { ok: report.lengthDeduction === 0, label: '120+ מילים' },
         { ok: report.advDetected.length >= 3, label: `3+ מבנים (${report.advDetected.length})` },
         { ok: report.foundBand3.length >= 4, label: `Band 3 (${report.foundBand3.length})` },
@@ -1259,7 +1442,7 @@ In conclusion, schools should ban phones so students can focus better and get go
         </div>
       `).join('');
 
-      // 4 Criteria Cards (with Teacher +/- override buttons when in Teacher mode!)
+      // 4 Criteria Cards
       document.getElementById('criteria-cards-grid').innerHTML = report.criteria.map((c, idx) => {
         const ratio = c.score / c.max;
         const barColor = ratio >= 0.8 ? 'bg-lime-400' : ratio >= 0.55 ? 'bg-amber-400' : 'bg-rose-400';
@@ -1306,16 +1489,18 @@ In conclusion, schools should ban phones so students can focus better and get go
       document.getElementById('btn-toggle-report-photo').textContent = state.showReportPhoto ? 'הסתר צילום' : 'הצג צילום מקורי';
 
       // Tags
-      document.getElementById('adv-count-pill').textContent = `${report.advDetected.length}/3`;
+      document.getElementById('adv-box-title').textContent = isC ? 'מבנים מתקדמים (בונוס בשאלון C)' : 'מבנים מתקדמים שזוהו (נדרש 3 לפחות)';
+      document.getElementById('adv-count-pill').textContent = isC ? `${report.advDetected.length}` : `${report.advDetected.length}/3`;
       document.getElementById('adv-tags-list').innerHTML = report.advDetected.length
         ? report.advDetected.map(a => `<span class="px-2.5 py-1 rounded-lg bg-sky-500/15 border border-sky-400/30 text-sky-200 font-semibold" title="${escapeHtml(a.snippet)}">${escapeHtml(a.name)}</span>`).join('')
-        : `<span class="text-rose-300 font-semibold">לא זוהו מבנים מתקדמים — חובה להוסיף לפחות 3</span>`;
+        : `<span class="${isC ? 'text-slate-400' : 'text-rose-300 font-semibold'}">${isC ? 'לא זוהו מבנים מתקדמים (לא חובה בשאלון C)' : 'לא זוהו מבנים מתקדמים — חובה להוסיף לפחות 3'}</span>`;
 
+      document.getElementById('band3-box-title').textContent = isC ? 'אוצר מילים טוב ומילות קישור' : 'אוצר מילים Band 3 ומילות קישור';
       const vocabAll = [...new Set([...report.foundBand3, ...report.foundConnectors])];
       document.getElementById('band3-count-pill').textContent = `${vocabAll.length}`;
       document.getElementById('band3-tags-list').innerHTML = vocabAll.length
         ? vocabAll.slice(0, 14).map(w => `<span class="ltr-text px-2 py-0.5 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-200 font-semibold">${escapeHtml(w)}</span>`).join('')
-        : `<span class="text-amber-300 font-semibold">לא זוהו מילות Band 3 או מילות קישור</span>`;
+        : `<span class="text-amber-300 font-semibold">לא זוהו מילות קישור או אוצר מילים עשיר</span>`;
 
       // Upgrades
       const colorMap = {
@@ -1339,7 +1524,7 @@ In conclusion, schools should ban phones so students can focus better and get go
                 ${escapeHtml(u.before)}
               </div>
               <div class="ltr-text text-xs bg-emerald-950/40 border border-emerald-500/30 rounded-xl p-3 text-emerald-200">
-                <div class="font-black text-[10px] uppercase tracking-wider text-emerald-400 mb-1">After (Band 3 / Advanced)</div>
+                <div class="font-black text-[10px] uppercase tracking-wider text-emerald-400 mb-1">After</div>
                 ${escapeHtml(u.after)}
               </div>
             </div>
@@ -1348,6 +1533,78 @@ In conclusion, schools should ban phones so students can focus better and get go
       `).join('');
 
       if (window.lucide) lucide.createIcons();
+    }
+
+    function renderRubricModal(mod) {
+      state.modalModule = mod;
+      const isG = mod === 'G';
+      document.getElementById('modal-tab-G').className = isG
+        ? 'px-3 py-1 rounded-lg font-bold bg-lime-400 text-slate-950 transition'
+        : 'px-3 py-1 rounded-lg font-semibold text-slate-400 hover:text-white transition';
+      document.getElementById('modal-tab-C').className = !isG
+        ? 'px-3 py-1 rounded-lg font-bold bg-cyan-400 text-slate-950 transition'
+        : 'px-3 py-1 rounded-lg font-semibold text-slate-400 hover:text-white transition';
+
+      const body = document.getElementById('modal-rubric-body');
+      body.innerHTML = isG ? `
+        <div class="text-xs text-lime-300 font-bold">שאלון G (16582) • 5 יח"ל • סה"כ 40 נקודות • יעד: 120–140 מילים</div>
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse text-right">
+            <thead>
+              <tr class="bg-slate-900 text-slate-200">
+                <th class="p-2.5 border border-slate-800">קריטריון</th>
+                <th class="p-2.5 border border-slate-800">מקס'</th>
+                <th class="p-2.5 border border-slate-800">רמות</th>
+                <th class="p-2.5 border border-slate-800">כללי הורדה במחוון</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="p-2.5 border border-slate-800 font-bold text-white">Content & Organization</td><td class="p-2.5 border border-slate-800 font-black text-lime-400">8</td><td class="p-2.5 border border-slate-800">8 / 5 / 2 / 0</td><td class="p-2.5 border border-slate-800">פיתוח רעיון, ארגון ופסקאות. עד 50% הורדה על רשימות, פורמט מכתב לא רלוונטי, "Hi, my name is..." או היעדר פתיחה/סיום.</td></tr>
+              <tr><td class="p-2.5 border border-slate-800 font-bold text-white">Vocabulary</td><td class="p-2.5 border border-slate-800 font-black text-lime-400">10</td><td class="p-2.5 border border-slate-800">10 / 6 / 3 / 0</td><td class="p-2.5 border border-slate-800">מגוון Band 3, ביטויים ומילות קישור. עד 3- נק' על חזרתיות (very, much) ועד 3- נק' על סלנג/קיצורים (4U, BTW).</td></tr>
+              <tr><td class="p-2.5 border border-slate-800 font-bold text-white">Language Use</td><td class="p-2.5 border border-slate-800 font-black text-lime-400">16</td><td class="p-2.5 border border-slate-800">16 / 10 / 5 / 0</td><td class="p-2.5 border border-slate-800">זמנים בסיסיים + <strong>לפחות 3 מבנים מתקדמים מגוונים</strong>. היעדר מבנים מתקדמים: עד 6- נק'.</td></tr>
+              <tr><td class="p-2.5 border border-slate-800 font-bold text-white">Mechanics</td><td class="p-2.5 border border-slate-800 font-black text-lime-400">6</td><td class="p-2.5 border border-slate-800">6 / 4 / 2 / 0</td><td class="p-2.5 border border-slate-800">איות, פיסוק, אותיות גדולות, פסקאות ו-run-on sentences. <strong>על איות בלבד מקסימום 3- נק'.</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="space-y-2">
+          <h4 class="font-bold text-white">טבלת הורדות אורך – שאלון G (120–140 מילים)</h4>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-center text-xs">
+              <thead><tr class="bg-slate-900 font-bold text-slate-300"><th class="p-2 border border-slate-800">מילים</th><th class="p-2 border border-slate-800">110–119</th><th class="p-2 border border-slate-800">100–109</th><th class="p-2 border border-slate-800">90–99</th><th class="p-2 border border-slate-800">80–89</th><th class="p-2 border border-slate-800">70–79</th><th class="p-2 border border-slate-800">60–69</th><th class="p-2 border border-slate-800">50–59</th><th class="p-2 border border-slate-800 bg-rose-950/60 text-rose-300">&lt; 50</th></tr></thead>
+              <tbody><tr class="font-black text-rose-400"><td class="p-2 border border-slate-800 text-slate-300 bg-slate-900/60">הורדה</td><td class="p-2 border border-slate-800">-2</td><td class="p-2 border border-slate-800">-4</td><td class="p-2 border border-slate-800">-8</td><td class="p-2 border border-slate-800">-12</td><td class="p-2 border border-slate-800">-16</td><td class="p-2 border border-slate-800">-18</td><td class="p-2 border border-slate-800">-20</td><td class="p-2 border border-slate-800 bg-rose-950/60">-40 (0)</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      ` : `
+        <div class="text-xs text-cyan-300 font-bold">שאלון C • 4 יח"ל • סה"כ 30 נקודות • יעד: 70–90 מילים</div>
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse text-right">
+            <thead>
+              <tr class="bg-slate-900 text-slate-200">
+                <th class="p-2.5 border border-slate-800">קריטריון</th>
+                <th class="p-2.5 border border-slate-800">מקס'</th>
+                <th class="p-2.5 border border-slate-800">רמות</th>
+                <th class="p-2.5 border border-slate-800">כללי הורדה במחוון</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="p-2.5 border border-slate-800 font-bold text-white">Content & Organization</td><td class="p-2.5 border border-slate-800 font-black text-cyan-400">10</td><td class="p-2.5 border border-slate-800">10 / 7 / 3 / 0</td><td class="p-2.5 border border-slate-800">עמידה בנושא וארגון. 1–2- נק' על רשימה, פורמט מכתב לא רלוונטי או "Hi, my name is...". 1–3- נק' על חזרה על רעיון שלם.</td></tr>
+              <tr><td class="p-2.5 border border-slate-800 font-bold text-white">Vocabulary</td><td class="p-2.5 border border-slate-800 font-black text-cyan-400">8</td><td class="p-2.5 border border-slate-800">8 / 5 / 2 / 0</td><td class="p-2.5 border border-slate-800">שימוש נכון במילים וצירופי לשון. עד 3- נק' על חזרתיות (very, much) ועד 3- נק' על סלנג/קיצורים (4U, BTW).</td></tr>
+              <tr><td class="p-2.5 border border-slate-800 font-bold text-white">Language Use</td><td class="p-2.5 border border-slate-800 font-black text-cyan-400">8</td><td class="p-2.5 border border-slate-800">8 / 5 / 2 / 0</td><td class="p-2.5 border border-slate-800">זמנים בסיסיים, סדר מילים, כינויי גוף ומילות יחס. <strong>אין קנס על היעדר מבנים מתקדמים</strong> — שימוש נכון בהם מעניק בונוס!</td></tr>
+              <tr><td class="p-2.5 border border-slate-800 font-bold text-white">Mechanics</td><td class="p-2.5 border border-slate-800 font-black text-cyan-400">4</td><td class="p-2.5 border border-slate-800">4 / 2 / 1 / 0</td><td class="p-2.5 border border-slate-800">איות, פיסוק, אותיות גדולות ו-run-on sentences. <strong>על איות בלבד מקסימום 2- נק'. אסור להוריד על היעדר חלוקה לפסקאות!</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="space-y-2">
+          <h4 class="font-bold text-white">טבלת הורדות אורך – שאלון C (70–90 מילים)</h4>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-center text-xs">
+              <thead><tr class="bg-slate-900 font-bold text-slate-300"><th class="p-2 border border-slate-800">מילים</th><th class="p-2 border border-slate-800">60–69</th><th class="p-2 border border-slate-800">50–59</th><th class="p-2 border border-slate-800">40–49</th><th class="p-2 border border-slate-800">30–39</th><th class="p-2 border border-slate-800">25–29</th><th class="p-2 border border-slate-800 bg-rose-950/60 text-rose-300">&lt; 25</th></tr></thead>
+              <tbody><tr class="font-black text-rose-400"><td class="p-2 border border-slate-800 text-slate-300 bg-slate-900/60">הורדה</td><td class="p-2 border border-slate-800">-1</td><td class="p-2 border border-slate-800">-3</td><td class="p-2 border border-slate-800">-6</td><td class="p-2 border border-slate-800">-10</td><td class="p-2 border border-slate-800">-15</td><td class="p-2 border border-slate-800 bg-rose-950/60">-30 (0)</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      `;
     }
 
     function copyTextToClipboard(str, msg) {
@@ -1369,7 +1626,11 @@ In conclusion, schools should ban phones so students can focus better and get go
 
     // ==================== EVENT WIRING ====================
     document.addEventListener('DOMContentLoaded', () => {
-      if (window.lucide) lucide.createIcons();
+      setModule('G');
+
+      // Module switchers
+      document.getElementById('mod-btn-G').addEventListener('click', () => setModule('G'));
+      document.getElementById('mod-btn-C').addEventListener('click', () => setModule('C'));
 
       // Brand home & reset
       const resetToHome = () => {
@@ -1377,7 +1638,8 @@ In conclusion, schools should ban phones so students can focus better and get go
         state.essayText = '';
         state.lastReport = null;
         document.getElementById('direct-essay-input').value = '';
-        document.getElementById('direct-word-counter').textContent = '0 מילים';
+        const cfg = MODULE_CONFIG[state.module];
+        document.getElementById('direct-word-counter').textContent = `0 מילים (יעד: ${cfg.targetRange})`;
         setView('launch');
       };
       document.getElementById('brand-home-btn').addEventListener('click', resetToHome);
@@ -1411,34 +1673,21 @@ In conclusion, schools should ban phones so students can focus better and get go
         panel.classList.toggle('hidden');
         document.getElementById('topic-chevron').classList.toggle('rotate-180');
       });
-      const optPromptInput = document.getElementById('optional-prompt-input');
-      optPromptInput.addEventListener('input', e => { state.optionalPrompt = e.target.value; });
-      document.querySelectorAll('.quick-prompt-chip').forEach(btn => {
-        btn.addEventListener('click', () => {
-          optPromptInput.value = btn.dataset.quickPrompt;
-          state.optionalPrompt = btn.dataset.quickPrompt;
-          showToast('נושא החיבור הוזן (אופציונלי)');
-        });
-      });
-      document.getElementById('btn-clear-topic').addEventListener('click', () => {
-        optPromptInput.value = '';
-        state.optionalPrompt = '';
-      });
+      document.getElementById('optional-prompt-input').addEventListener('input', e => { state.optionalPrompt = e.target.value; });
 
       // Photo file upload + drag & drop
       function handleImageFile(file) {
         if (!file || !file.type.startsWith('image/')) return;
         const reader = new FileReader();
         reader.onload = async ev => {
+          const cfg = MODULE_CONFIG[state.module];
           const compressed = await compressImageForUpload(ev.target.result);
           state.photoDataUrl = compressed;
           state.photoLabel = `צילום שהועלה: ${file.name}`;
 
           const loader = document.getElementById('grading-loader');
-          const loaderTitle = loader.querySelector('h3');
-          const loaderSub = loader.querySelector('p');
-          if (loaderTitle) loaderTitle.textContent = 'מפענח כתב יד מהצילום...';
-          if (loaderSub) loaderSub.textContent = 'תמלול נאמן למקור ללא תיקון שגיאות כתיב';
+          document.getElementById('loader-title').textContent = 'מפענח כתב יד מהצילום...';
+          document.getElementById('loader-sub').textContent = 'תמלול נאמן למקור ללא תיקון שגיאות כתיב';
           loader.classList.remove('hidden');
 
           try {
@@ -1455,7 +1704,7 @@ In conclusion, schools should ban phones so students can focus better and get go
             openVerifyView();
           } catch (err) {
             loader.classList.add('hidden');
-            state.essayText = SAMPLE_ESSAYS.medium.text;
+            state.essayText = cfg.samples[1].text;
             showToast('הצילום נטען (מצב דמו מקומי — ניתן לערוך את הטקסט)');
             openVerifyView();
           }
@@ -1470,16 +1719,15 @@ In conclusion, schools should ban phones so students can focus better and get go
       dropzone.addEventListener('dragover', e => { e.preventDefault(); });
       dropzone.addEventListener('drop', e => {
         e.preventDefault();
-        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
-          handleImageFile(e.dataTransfer.files[0]);
-        }
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) handleImageFile(e.dataTransfer.files[0]);
       });
 
-      // Direct text paste -> instant launch!
+      // Direct text paste
       const directInput = document.getElementById('direct-essay-input');
       directInput.addEventListener('input', () => {
-        const { count } = countModuleGWords(directInput.value, true, true);
-        document.getElementById('direct-word-counter').textContent = `${count} מילים (יעד: 120–140)`;
+        const cfg = MODULE_CONFIG[state.module];
+        const { count } = countWords(directInput.value, true, true);
+        document.getElementById('direct-word-counter').textContent = `${count} מילים (יעד: ${cfg.targetRange})`;
       });
       document.getElementById('btn-direct-launch').addEventListener('click', () => {
         const txt = directInput.value.trim();
@@ -1488,18 +1736,6 @@ In conclusion, schools should ban phones so students can focus better and get go
         state.photoLabel = 'טקסט שהוקלד ישירות';
         state.essayText = txt;
         runGradingWithLoader(txt);
-      });
-
-      // Instant demo sample buttons -> open verify studio so user sees the notebook photo & can launch in 1 click
-      document.querySelectorAll('.sample-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const sample = SAMPLE_ESSAYS[btn.dataset.sample];
-          if (!sample) return;
-          state.photoDataUrl = null;
-          state.photoLabel = sample.label;
-          state.essayText = sample.text;
-          openVerifyView();
-        });
       });
 
       // Verify view controls
@@ -1524,11 +1760,13 @@ In conclusion, schools should ban phones so students can focus better and get go
       const buildCopyableReport = (teacherStyle) => {
         const r = state.lastReport;
         if (!r) return '';
+        const maxTotal = r.maxTotal || (r.moduleCode === 'C' ? 30 : 40);
         return [
-          teacherStyle ? `משוב חיבור שאלון G (16582) — ציון: ${r.finalScore}/40 (${Math.round((r.finalScore / 40) * 100)}%)` : `EssayUp | ציון: ${r.finalScore}/40`,
+          teacherStyle
+            ? `משוב חיבור שאלון ${r.moduleCode} — ציון: ${r.finalScore}/${maxTotal} (${Math.round((r.finalScore / maxTotal) * 100)}%)`
+            : `EssayUp | שאלון ${r.moduleCode} | ציון: ${r.finalScore}/${maxTotal}`,
           `אורך: ${r.wordCount} מילים | הורדת אורך: -${r.lengthDeduction}`,
           ...r.criteria.map(c => `• ${c.title}: ${c.score}/${c.max}`),
-          `מבנים מתקדמים (${r.advDetected.length}): ${r.advDetected.map(a => a.name).join(', ') || 'אין'}`,
           r.upgrades[0] ? `המלצה מרכזית לשיפור: ${r.upgrades[0].title}` : ''
         ].filter(Boolean).join('\n');
       };
@@ -1551,7 +1789,12 @@ In conclusion, schools should ban phones so students can focus better and get go
 
       // Rubric Modal
       const modal = document.getElementById('rubric-modal');
-      document.getElementById('btn-open-rubric').addEventListener('click', () => modal.classList.remove('hidden'));
+      document.getElementById('btn-open-rubric').addEventListener('click', () => {
+        renderRubricModal(state.module);
+        modal.classList.remove('hidden');
+      });
+      document.getElementById('modal-tab-G').addEventListener('click', () => renderRubricModal('G'));
+      document.getElementById('modal-tab-C').addEventListener('click', () => renderRubricModal('C'));
       document.getElementById('btn-close-rubric').addEventListener('click', () => modal.classList.add('hidden'));
       modal.addEventListener('click', e => { if (e.target === modal) modal.classList.add('hidden'); });
     });
