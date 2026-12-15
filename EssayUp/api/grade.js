@@ -1,5 +1,5 @@
 // Vercel Serverless Function: POST /api/grade
-// Grades a Module G (16582) essay strictly according to the Israeli Ministry of Education Winter 2020 Rubric (40 points).
+// Grades Module G (16582, 40 pts, Winter 2020) OR Module C (30 pts) strictly according to the official Israeli Ministry of Education Writing Rubrics.
 
 const rateLimitMap = new Map();
 const WINDOW_MS = 10 * 60 * 1000;
@@ -17,7 +17,7 @@ function checkRateLimit(ip) {
   return entry.count <= MAX_REQUESTS;
 }
 
-function countModuleGWords(text, excludeTitle, excludeLetter) {
+function countWords(text, excludeTitle, excludeLetter) {
   let lines = text.split(/\n/).map(l => l.trim()).filter(Boolean);
   const excludedNotes = [];
   if (excludeTitle && lines.length > 1) {
@@ -42,7 +42,17 @@ function countModuleGWords(text, excludeTitle, excludeLetter) {
   return { count: words.length, excludedNotes };
 }
 
-function getLengthDeductionG(wordCount) {
+function getLengthDeduction(wordCount, moduleCode) {
+  if (moduleCode === 'C') {
+    if (wordCount >= 70) return 0;
+    if (wordCount >= 60) return 1;
+    if (wordCount >= 50) return 3;
+    if (wordCount >= 40) return 6;
+    if (wordCount >= 30) return 10;
+    if (wordCount >= 25) return 15;
+    return 30;
+  }
+  // Module G
   if (wordCount >= 120) return 0;
   if (wordCount >= 110) return 2;
   if (wordCount >= 100) return 4;
@@ -60,7 +70,7 @@ function clamp(val, min, max) {
   return Math.max(min, Math.min(max, n));
 }
 
-const SYSTEM_RUBRIC_PROMPT = `You are a strict, calibrated senior Israeli Bagrut examiner grading a 5-unit English Module G (16582) composition according to the official Israeli Ministry of Education Writing Rubric (Winter 2020, 40 points total).
+const SYSTEM_RUBRIC_G = `You are a strict, calibrated senior Israeli Bagrut examiner grading a 5-unit English Module G (16582) composition according to the official Israeli Ministry of Education Writing Rubric (Winter 2020, 40 points total).
 
 CRITICAL GRADING RULES (FOLLOW STRICTLY):
 - Evaluate the essay ON MERIT as if it were the right length (General Comment #5). DO NOT apply length deductions yourself; the server calculates exact word count and length deductions deterministically.
@@ -116,6 +126,61 @@ Return ONLY valid JSON matching this exact schema (all notes, warnings, titles, 
 }
 Allowed values for upgrades[].color: "rose", "sky", "emerald", "amber", "violet".`;
 
+const SYSTEM_RUBRIC_C = `You are a strict, calibrated senior Israeli Bagrut examiner grading a 4-unit English Module C composition according to the official Israeli Ministry of Education Writing Rubric (30 points total, required length: 70-90 words).
+
+CRITICAL GRADING RULES (FOLLOW STRICTLY):
+- Evaluate the essay ON MERIT as if it were the right length (General Comment #5). DO NOT apply length deductions yourself; the server calculates exact word count and length deductions deterministically.
+- In-between grades are allowed (e.g. 7 out of 8, 9 out of 10).
+- Be realistic and calibrated like a real Ministry of Education marker — do NOT inflate grades out of politeness.
+
+THE 4 CRITERIA (30 POINTS MERIT TOTAL):
+1. CONTENT AND ORGANIZATION (0 to 10 points — bands: 10 / 7 / 3 / 0):
+   - Full (10): on topic (if prompt provided; otherwise internally coherent and clear), information is relevant, content is understood, text is well organized.
+   - Partial (7): partially on topic/relevant/understood/organized; missing part of task requirements or written in wrong tense.
+   - Deduct 1-2 points in each case: list form, letter format in non-letter task, missing letter elements (date, Dear X, signature) when task IS a letter, irrelevant "Hi, my name is..." opening.
+   - Deduct 1-3 points if whole ideas are repeated ("I love my job... I like my job very much...").
+   - Zero (0) for entire task if totally unrelated to topic or completely incomprehensible.
+
+2. VOCABULARY (0 to 8 points — bands: 8 / 5 / 2 / 0):
+   - Full (8): correct use of words + appropriate use of instances of language chunks and phrases (such as phrasal verbs and collocations). NOTE: Band 3 vocabulary is NOT mandatory in Module C.
+   - Deduct up to 3 points for repeated basic vocabulary (e.g., "very", "much" over and over).
+   - Deduct up to 3 points for slang or informal abbreviations (e.g., "4U", "BTW", "gonna", "u").
+
+3. LANGUAGE USE (0 to 8 points — bands: 8 / 5 / 2 / 0):
+   - Correct use of basic tenses (present/past/future simple & progressive), modals, parts of speech, determiners, singular/plural, word order, pronouns & prepositions.
+   - IMPORTANT MODULE C RULE: DO NOT penalize for lack of advanced structures! Instead, along with deductions for basic language errors, credit of several points can be given if the student uses more advanced language correctly (perfect tenses, gerunds/infinitives, conditionals, relative clauses, temporal clauses).
+
+4. MECHANICS (0 to 4 points — bands: 4 / 2 / 1 / 0):
+   - Spelling, punctuation, capitalization, no run-on sentences.
+   - STRICT CAP: Maximum deduction for spelling ALONE is 2 points. More than 2 points may only be deducted if accompanied by punctuation, capitalization, or run-on errors.
+   - IMPORTANT MODULE C RULE (N.B.): Unlike Module G, students writing Module C MUST NOT be penalized for not "paragraphing". One single paragraph is completely acceptable!
+
+OUTPUT FORMAT:
+Return ONLY valid JSON matching this exact schema (all notes, warnings, titles, and descriptions MUST be in clear, natural Hebrew; exact quotes/snippets/before/after examples in English):
+{
+  "content": { "score": 0-10, "notes": ["..."], "warnings": ["..."] },
+  "vocab": { "score": 0-8, "notes": ["..."], "warnings": ["..."] },
+  "lang": { "score": 0-8, "notes": ["..."], "warnings": ["..."] },
+  "mech": { "score": 0-4, "notes": ["..."], "warnings": ["..."] },
+  "foundBand3": ["good phrase or vocabulary item"],
+  "foundConnectors": ["connector1"],
+  "advDetected": [{ "name": "Conditional / Complex Structure", "snippet": "exact short phrase if used (bonus credit)" }],
+  "repeatedWords": [{ "word": "very", "count": 4 }],
+  "foundSlang": ["BTW"],
+  "foundMisspellings": [{ "wrong": "becouse", "right": "because" }],
+  "upgrades": [
+    {
+      "tag": "Language Use (עד +2 נק')",
+      "color": "sky",
+      "title": "כותרת קצרה בעברית",
+      "desc": "הסבר פרקטי בעברית",
+      "before": "Optional exact weak sentence from student essay",
+      "after": "Optional improved version in English"
+    }
+  ]
+}
+Allowed values for upgrades[].color: "rose", "sky", "emerald", "amber", "violet".`;
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
@@ -132,20 +197,27 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { text, optionalPrompt = '', excludeTitle = true, excludeLetter = true } = req.body || {};
+    const { text, module: rawModule = 'G', optionalPrompt = '', excludeTitle = true, excludeLetter = true } = req.body || {};
     if (!text || typeof text !== 'string' || !text.trim()) {
       return res.status(400).json({ error: 'Missing essay text.' });
     }
 
+    const moduleCode = rawModule === 'C' ? 'C' : 'G';
+    const maxTotal = moduleCode === 'C' ? 30 : 40;
+    const minZeroWords = moduleCode === 'C' ? 25 : 50;
+    const targetMinWords = moduleCode === 'C' ? 70 : 120;
+
     const cleanText = text.trim();
-    const { count: wordCount, excludedNotes } = countModuleGWords(cleanText, excludeTitle, excludeLetter);
-    const lengthDeduction = getLengthDeductionG(wordCount);
-    const isZeroByLength = wordCount < 50;
+    const { count: wordCount, excludedNotes } = countWords(cleanText, excludeTitle, excludeLetter);
+    const lengthDeduction = getLengthDeduction(wordCount, moduleCode);
+    const isZeroByLength = wordCount < minZeroWords;
     const hasCustomTopic = Boolean(optionalPrompt && optionalPrompt.trim().length > 4);
 
     const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+    const systemPrompt = moduleCode === 'C' ? SYSTEM_RUBRIC_C : SYSTEM_RUBRIC_G;
     const userMessage = [
-      hasCustomTopic ? `ESSAY PROMPT GIVEN TO STUDENT:\n${optionalPrompt.trim()}\n` : 'ESSAY PROMPT: None provided (evaluate internal coherence, clear thesis/opinion, and structure).\n',
+      `MODULE: ${moduleCode} (${maxTotal} points max)`,
+      hasCustomTopic ? `ESSAY PROMPT GIVEN TO STUDENT:\n${optionalPrompt.trim()}\n` : 'ESSAY PROMPT: None provided (evaluate internal coherence, clarity, and structure).\n',
       `STUDENT ESSAY (${wordCount} countable words):\n"""\n${cleanText}\n"""`
     ].join('\n');
 
@@ -155,7 +227,7 @@ export default async function handler(req, res) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYSTEM_RUBRIC_PROMPT }] },
+          systemInstruction: { parts: [{ text: systemPrompt }] },
           contents: [{ role: 'user', parts: [{ text: userMessage }] }],
           generationConfig: {
             temperature: 0.2,
@@ -174,13 +246,17 @@ export default async function handler(req, res) {
     const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
     const ai = JSON.parse(raw);
 
+    const limits = moduleCode === 'C'
+      ? { content: 10, vocab: 8, lang: 8, mech: 4 }
+      : { content: 8, vocab: 10, lang: 16, mech: 6 };
+
     const criteria = [
       {
         key: 'content',
         title: 'Content & Organization',
         heTitle: 'תוכן וארגון',
-        score: clamp(ai?.content?.score, 0, 8),
-        max: 8,
+        score: clamp(ai?.content?.score, 0, limits.content),
+        max: limits.content,
         notes: Array.isArray(ai?.content?.notes) ? ai.content.notes : [],
         warnings: Array.isArray(ai?.content?.warnings) ? ai.content.warnings : []
       },
@@ -188,8 +264,8 @@ export default async function handler(req, res) {
         key: 'vocab',
         title: 'Vocabulary',
         heTitle: 'אוצר מילים',
-        score: clamp(ai?.vocab?.score, 0, 10),
-        max: 10,
+        score: clamp(ai?.vocab?.score, 0, limits.vocab),
+        max: limits.vocab,
         notes: Array.isArray(ai?.vocab?.notes) ? ai.vocab.notes : [],
         warnings: Array.isArray(ai?.vocab?.warnings) ? ai.vocab.warnings : []
       },
@@ -197,8 +273,8 @@ export default async function handler(req, res) {
         key: 'lang',
         title: 'Language Use',
         heTitle: 'שימוש בשפה',
-        score: clamp(ai?.lang?.score, 0, 16),
-        max: 16,
+        score: clamp(ai?.lang?.score, 0, limits.lang),
+        max: limits.lang,
         notes: Array.isArray(ai?.lang?.notes) ? ai.lang.notes : [],
         warnings: Array.isArray(ai?.lang?.warnings) ? ai.lang.warnings : []
       },
@@ -206,8 +282,8 @@ export default async function handler(req, res) {
         key: 'mech',
         title: 'Mechanics',
         heTitle: 'איות ומכניקה',
-        score: clamp(ai?.mech?.score, 0, 6),
-        max: 6,
+        score: clamp(ai?.mech?.score, 0, limits.mech),
+        max: limits.mech,
         notes: Array.isArray(ai?.mech?.notes) ? ai.mech.notes : [],
         warnings: Array.isArray(ai?.mech?.warnings) ? ai.mech.warnings : []
       }
@@ -218,19 +294,21 @@ export default async function handler(req, res) {
 
     const upgrades = Array.isArray(ai?.upgrades) ? [...ai.upgrades] : [];
     if (lengthDeduction > 0) {
-      const needed = Math.max(0, 120 - wordCount);
+      const needed = Math.max(0, targetMinWords - wordCount);
       upgrades.unshift({
         tag: `+${lengthDeduction} נק' מיידית`,
         color: 'rose',
-        title: `השלם ל-120 מילים לפחות (חסרות ${needed} מילים)`,
+        title: `השלם ל-${targetMinWords} מילים לפחות (חסרות ${needed} מילים)`,
         desc: isZeroByLength
-          ? 'מתחת ל-50 מילים החיבור מקבל 0 אוטומטית לפי סעיף 3 במחוון.'
-          : `כרגע יורדות ${lengthDeduction} נקודות רק על אורך (${wordCount} מילים). תוספת של 2–3 משפטים מבטלת את הקנס.`
+          ? `מתחת ל-${minZeroWords} מילים החיבור מקבל 0 אוטומטית לפי סעיף 3 במחוון.`
+          : `כרגע יורדות ${lengthDeduction} נקודות רק על אורך (${wordCount} מילים). תוספת של 1–3 משפטים מבטלת את הקנס.`
       });
     }
 
     return res.status(200).json({
       source: 'gemini',
+      moduleCode,
+      maxTotal,
       wordCount,
       excludedNotes,
       lengthDeduction,
