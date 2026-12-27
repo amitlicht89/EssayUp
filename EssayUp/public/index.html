@@ -219,20 +219,46 @@
 
         <!-- Photo / Camera Dropzone -->
         <div id="panel-mode-photo" class="space-y-4">
-          <label for="photo-file-input" id="dropzone-area" class="block cursor-pointer group">
-            <div class="relative rounded-2xl border-2 border-dashed border-slate-700 group-hover:border-lime-400/80 bg-slate-950/60 group-hover:bg-slate-900/90 p-7 sm:p-10 text-center transition-all overflow-hidden">
-              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-violet-600/30 to-lime-400/20 border border-violet-400/30 text-lime-300 flex items-center justify-center mx-auto mb-4 group-hover:scale-105 transition">
-                <i data-lucide="scan-line" class="w-8 h-8"></i>
-              </div>
-              <div class="text-lg sm:text-xl font-extrabold text-white">צלם חיבור מהמצלמה או גרור תמונה לכאן</div>
-              <p id="dropzone-sub" class="text-xs sm:text-sm text-slate-400 mt-1.5">תומך בכתב יד על דף מחברת / דפדפת • שאלון G (120–140 מילים)</p>
-              <div class="mt-5 inline-flex items-center gap-2 px-6 py-3 rounded-xl neon-btn text-sm font-black transition">
+          <div id="dropzone-area" class="relative rounded-2xl border-2 border-dashed border-slate-700 hover:border-lime-400/70 bg-slate-950/60 p-6 sm:p-8 text-center transition-all overflow-hidden space-y-4">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-600/30 to-lime-400/20 border border-violet-400/30 text-lime-300 flex items-center justify-center mx-auto">
+              <i data-lucide="scan-line" class="w-7 h-7"></i>
+            </div>
+            <div>
+              <div class="text-lg sm:text-xl font-extrabold text-white">צלם מהמצלמה או בחר תמונות מהגלריה</div>
+              <p id="dropzone-sub" class="text-xs sm:text-sm text-slate-400 mt-1">תומך בכתב יד על דף מחברת / דפדפת • שאלון G (120–140 מילים)</p>
+              <p class="text-[11px] text-lime-300/90 mt-1 font-semibold">כתבת בשני עמודים? אפשר להעלות עד 4 תמונות ברצף ולסדר לפי סדר העמודים</p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+              <label for="photo-camera-input" class="w-full sm:w-auto cursor-pointer inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl neon-btn text-sm font-black transition">
                 <i data-lucide="camera" class="w-4 h-4"></i>
-                <span>פתח מצלמה / העלה צילום</span>
+                <span>צלם מהמצלמה</span>
+              </label>
+              <label for="photo-gallery-input" class="w-full sm:w-auto cursor-pointer inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 text-sm font-bold transition">
+                <i data-lucide="images" class="w-4 h-4 text-violet-300"></i>
+                <span>בחר מהגלריה / קבצים</span>
+              </label>
+            </div>
+
+            <input id="photo-camera-input" type="file" accept="image/*" capture="environment" class="hidden" />
+            <input id="photo-gallery-input" type="file" accept="image/*" multiple class="hidden" />
+
+            <!-- Staged Multi-Page Tray -->
+            <div id="staged-pages-tray" class="hidden pt-4 mt-4 border-t border-slate-800 text-right space-y-3">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <span id="staged-count-label" class="text-xs font-bold text-lime-300">נבחרו 0 עמודים</span>
+                <button id="btn-clear-staged" type="button" class="text-[11px] font-semibold text-rose-400 hover:text-rose-300 transition">נקה הכל</button>
+              </div>
+              <div id="staged-thumbs-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+              <div class="flex flex-col sm:flex-row items-center justify-between gap-2.5 pt-1">
+                <span class="text-[11px] text-slate-400">אפשר להוסיף עמוד נוסף למעלה או לשנות סדר עם החצים</span>
+                <button id="btn-process-staged" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl neon-btn text-sm font-black transition">
+                  <i data-lucide="sparkles" class="w-4 h-4"></i>
+                  <span id="btn-process-staged-label">פענח והמשך לאימות</span>
+                </button>
               </div>
             </div>
-            <input id="photo-file-input" type="file" accept="image/*" capture="environment" class="hidden" />
-          </label>
+          </div>
 
           <!-- Instant One-Click Demo Samples (Dynamic per Module!) -->
           <div class="pt-1 space-y-2.5">
@@ -705,6 +731,7 @@ In conclusion, schools should ban phones so students can focus better and get go
       optionalPrompt: '',
       inputMode: 'photo',
       photoDataUrl: null,
+      photoPages: [], // [{ dataUrl, name }]
       photoLabel: '',
       essayText: '',
       excludeTitle: true,
@@ -1173,6 +1200,7 @@ In conclusion, schools should ban phones so students can focus better and get go
           const sample = cfg.samples.find(s => s.key === btn.dataset.sampleKey);
           if (!sample) return;
           state.photoDataUrl = null;
+          state.photoPages = [];
           state.photoLabel = sample.label;
           state.essayText = sample.text;
           openVerifyView();
@@ -1247,7 +1275,19 @@ In conclusion, schools should ban phones so students can focus better and get go
     }
 
     function renderPhotoInto(containerEl) {
-      if (state.photoDataUrl) {
+      if (state.photoPages && state.photoPages.length > 0) {
+        const isMulti = state.photoPages.length > 1;
+        containerEl.innerHTML = `
+          <div class="w-full grid ${isMulti ? 'grid-cols-1 gap-3' : 'grid-cols-1'} max-h-[430px] overflow-y-auto pl-1">
+            ${state.photoPages.map((p, idx) => `
+              <div class="relative rounded-xl overflow-hidden bg-slate-900 border border-slate-700">
+                ${isMulti ? `<span class="absolute top-2 right-2 z-10 px-2 py-0.5 rounded-md text-[10px] font-black bg-slate-950/85 text-lime-300 border border-lime-400/30">עמוד ${idx + 1}</span>` : ''}
+                <img src="${p.dataUrl}" alt="עמוד ${idx + 1}" class="w-full max-h-[360px] object-contain mx-auto" />
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (state.photoDataUrl) {
         containerEl.innerHTML = `<img src="${state.photoDataUrl}" alt="צילום החיבור" class="max-w-full max-h-[380px] h-auto object-contain rounded-xl shadow-2xl" />`;
       } else {
         containerEl.innerHTML = `
@@ -1302,7 +1342,7 @@ In conclusion, schools should ban phones so students can focus better and get go
       if (window.lucide) lucide.createIcons();
     }
 
-    async function compressImageForUpload(dataUrl, maxWidth = 1600, quality = 0.82) {
+    async function compressImageForUpload(dataUrl, maxWidth = 1500, quality = 0.78) {
       return new Promise(resolve => {
         const img = new Image();
         img.onload = () => {
@@ -1635,6 +1675,8 @@ In conclusion, schools should ban phones so students can focus better and get go
       // Brand home & reset
       const resetToHome = () => {
         state.photoDataUrl = null;
+        state.photoPages = [];
+        renderStagedPagesTray();
         state.essayText = '';
         state.lastReport = null;
         document.getElementById('direct-essay-input').value = '';
@@ -1675,51 +1717,161 @@ In conclusion, schools should ban phones so students can focus better and get go
       });
       document.getElementById('optional-prompt-input').addEventListener('input', e => { state.optionalPrompt = e.target.value; });
 
-      // Photo file upload + drag & drop
-      function handleImageFile(file) {
-        if (!file || !file.type.startsWith('image/')) return;
-        const reader = new FileReader();
-        reader.onload = async ev => {
-          const cfg = MODULE_CONFIG[state.module];
-          const compressed = await compressImageForUpload(ev.target.result);
-          state.photoDataUrl = compressed;
-          state.photoLabel = `צילום שהועלה: ${file.name}`;
+      // Multi-page Camera + Gallery upload + Drag & Drop
+      const MAX_PAGES = 4;
 
-          const loader = document.getElementById('grading-loader');
-          document.getElementById('loader-title').textContent = 'מפענח כתב יד מהצילום...';
-          document.getElementById('loader-sub').textContent = 'תמלול נאמן למקור ללא תיקון שגיאות כתיב';
-          loader.classList.remove('hidden');
+      function renderStagedPagesTray() {
+        const tray = document.getElementById('staged-pages-tray');
+        const grid = document.getElementById('staged-thumbs-grid');
+        const label = document.getElementById('staged-count-label');
+        const ctaLabel = document.getElementById('btn-process-staged-label');
+        if (!tray || !grid) return;
 
-          try {
-            const resp = await fetch('/api/ocr', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ imageBase64: compressed, mimeType: 'image/jpeg' })
-            });
-            if (!resp.ok) throw new Error('OCR status ' + resp.status);
-            const data = await resp.json();
-            state.essayText = (data.text || '').trim();
-            loader.classList.add('hidden');
-            showToast('כתב היד פוענח! בדוק שהמילים מדויקות ושגר לבדיקה');
-            openVerifyView();
-          } catch (err) {
-            loader.classList.add('hidden');
-            state.essayText = cfg.samples[1].text;
-            showToast('הצילום נטען (מצב דמו מקומי — ניתן לערוך את הטקסט)');
-            openVerifyView();
-          }
-        };
-        reader.readAsDataURL(file);
+        if (state.photoPages.length === 0) {
+          tray.classList.add('hidden');
+          grid.innerHTML = '';
+          return;
+        }
+        tray.classList.remove('hidden');
+        const n = state.photoPages.length;
+        label.textContent = n === 1 ? 'נבחר עמוד 1 (אפשר להוסיף עמוד שני למעלה)' : `נבחרו ${n} עמודים (יפוענחו לפי הסדר)`;
+        ctaLabel.textContent = n === 1 ? 'פענח תמונה והמשך לאימות' : `פענח ${n} עמודים והמשך לאימות`;
+
+        grid.innerHTML = state.photoPages.map((p, idx) => `
+          <div class="relative rounded-xl overflow-hidden bg-slate-900 border border-slate-700 p-1.5 space-y-1.5">
+            <div class="relative aspect-[3/4] rounded-lg overflow-hidden bg-slate-950">
+              <img src="${p.dataUrl}" alt="עמוד ${idx + 1}" class="w-full h-full object-cover" />
+              <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-slate-950/85 text-lime-300 text-[10px] font-black border border-lime-400/30">עמוד ${idx + 1}</span>
+              <button type="button" data-rm-idx="${idx}" class="btn-rm-page absolute top-1.5 left-1.5 w-6 h-6 rounded-full bg-rose-600/90 hover:bg-rose-500 text-white text-xs font-black flex items-center justify-center shadow" title="הסר עמוד">×</button>
+            </div>
+            <div class="flex items-center justify-between gap-1 text-[10px]">
+              <button type="button" data-mv-idx="${idx}" data-dir="-1" class="btn-mv-page flex-1 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 disabled:opacity-30 font-bold" ${idx === 0 ? 'disabled' : ''}>ימינה →</button>
+              <button type="button" data-mv-idx="${idx}" data-dir="1" class="btn-mv-page flex-1 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 disabled:opacity-30 font-bold" ${idx === n - 1 ? 'disabled' : ''}>← שמאלה</button>
+            </div>
+          </div>
+        `).join('');
+
+        grid.querySelectorAll('.btn-rm-page').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.rmIdx);
+            state.photoPages.splice(idx, 1);
+            state.photoDataUrl = state.photoPages[0] ? state.photoPages[0].dataUrl : null;
+            renderStagedPagesTray();
+          });
+        });
+        grid.querySelectorAll('.btn-mv-page').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.mvIdx);
+            const dir = Number(btn.dataset.dir);
+            const target = idx + dir;
+            if (target < 0 || target >= state.photoPages.length) return;
+            const tmp = state.photoPages[idx];
+            state.photoPages[idx] = state.photoPages[target];
+            state.photoPages[target] = tmp;
+            renderStagedPagesTray();
+          });
+        });
       }
-      document.getElementById('photo-file-input').addEventListener('change', e => {
-        handleImageFile(e.target.files && e.target.files[0]);
+
+      function readFileAsDataUrl(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = ev => resolve(ev.target.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function addImageFiles(fileList) {
+        const files = Array.from(fileList || []).filter(f => f && f.type.startsWith('image/'));
+        if (files.length === 0) return;
+
+        const remaining = MAX_PAGES - state.photoPages.length;
+        if (remaining <= 0) {
+          showToast(`ניתן להעלות עד ${MAX_PAGES} עמודים לחיבור אחד`);
+          return;
+        }
+        const toAdd = files.slice(0, remaining);
+        for (const f of toAdd) {
+          const dataUrl = await readFileAsDataUrl(f);
+          state.photoPages.push({ dataUrl, name: f.name });
+        }
+        state.photoDataUrl = state.photoPages[0] ? state.photoPages[0].dataUrl : null;
+        renderStagedPagesTray();
+        if (files.length > remaining) {
+          showToast(`נוספו ${toAdd.length} עמודים (מקסימום ${MAX_PAGES} עמודים)`);
+        } else {
+          showToast(state.photoPages.length > 1
+            ? `נוספו! כעת יש ${state.photoPages.length} עמודים — לחץ "פענח והמשך לאימות"`
+            : 'התמונה נוספה! אפשר להוסיף עמוד שני או ללחוץ "פענח תמונה"');
+        }
+      }
+
+      async function processStagedPages() {
+        if (state.photoPages.length === 0) return;
+        const cfg = MODULE_CONFIG[state.module];
+        const loader = document.getElementById('grading-loader');
+        document.getElementById('loader-title').textContent = state.photoPages.length > 1
+          ? `מפענח ${state.photoPages.length} עמודים ברצף...`
+          : 'מפענח כתב יד מהצילום...';
+        document.getElementById('loader-sub').textContent = 'תמלול נאמן למקור ללא תיקון שגיאות כתיב';
+        loader.classList.remove('hidden');
+
+        try {
+          const compressedPages = [];
+          for (const p of state.photoPages) {
+            const c = await compressImageForUpload(p.dataUrl);
+            compressedPages.push({ dataUrl: c, name: p.name });
+          }
+          state.photoPages = compressedPages;
+          state.photoDataUrl = compressedPages[0].dataUrl;
+          state.photoLabel = compressedPages.length === 1
+            ? `צילום שהועלה: ${compressedPages[0].name}`
+            : `צילום רב-עמודי (${compressedPages.length} עמודים)`;
+
+          const resp = await fetch('/api/ocr', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              images: compressedPages.map(p => ({ imageBase64: p.dataUrl, mimeType: 'image/jpeg' }))
+            })
+          });
+          if (!resp.ok) throw new Error('OCR status ' + resp.status);
+          const data = await resp.json();
+          state.essayText = (data.text || '').trim();
+          loader.classList.add('hidden');
+          showToast(compressedPages.length > 1
+            ? `${compressedPages.length} העמודים פוענחו ומוזגו! בדוק ושגר לבדיקה`
+            : 'כתב היד פוענח! בדוק שהמילים מדויקות ושגר לבדיקה');
+          openVerifyView();
+        } catch (err) {
+          loader.classList.add('hidden');
+          state.essayText = cfg.samples[1].text;
+          showToast('הצילומים נטענו (מצב דמו מקומי — ניתן לערוך את הטקסט)');
+          openVerifyView();
+        }
+      }
+
+      document.getElementById('photo-camera-input').addEventListener('change', e => {
+        addImageFiles(e.target.files);
         e.target.value = '';
       });
+      document.getElementById('photo-gallery-input').addEventListener('change', e => {
+        addImageFiles(e.target.files);
+        e.target.value = '';
+      });
+      document.getElementById('btn-clear-staged').addEventListener('click', () => {
+        state.photoPages = [];
+        state.photoDataUrl = null;
+        renderStagedPagesTray();
+      });
+      document.getElementById('btn-process-staged').addEventListener('click', processStagedPages);
+
       const dropzone = document.getElementById('dropzone-area');
       dropzone.addEventListener('dragover', e => { e.preventDefault(); });
       dropzone.addEventListener('drop', e => {
         e.preventDefault();
-        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) handleImageFile(e.dataTransfer.files[0]);
+        if (e.dataTransfer && e.dataTransfer.files) addImageFiles(e.dataTransfer.files);
       });
 
       // Direct text paste
@@ -1733,6 +1885,7 @@ In conclusion, schools should ban phones so students can focus better and get go
         const txt = directInput.value.trim();
         if (!txt) { showToast('הדבק או הקלד חיבור באנגלית כדי לשגר לבדיקה'); return; }
         state.photoDataUrl = null;
+        state.photoPages = [];
         state.photoLabel = 'טקסט שהוקלד ישירות';
         state.essayText = txt;
         runGradingWithLoader(txt);
