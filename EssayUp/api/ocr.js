@@ -1,5 +1,6 @@
 // Vercel Serverless Function: POST /api/ocr
 // Performs verbatim handwriting OCR using Gemini Vision without auto-correcting student mistakes.
+// Supports both single image ({ imageBase64, mimeType }) and multi-page essays ({ images: [{ imageBase64, mimeType }, ...] }).
 
 const rateLimitMap = new Map();
 const WINDOW_MS = 10 * 60 * 1000; // 10 minutes
@@ -33,21 +34,42 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { imageBase64, mimeType } = req.body || {};
-    if (!imageBase64 || typeof imageBase64 !== 'string') {
-      return res.status(400).json({ error: 'Missing imageBase64 payload.' });
+    const body = req.body || {};
+    let imageList = [];
+
+    if (Array.isArray(body.images) && body.images.length > 0) {
+      imageList = body.images.slice(0, 5);
+    } else if (body.imageBase64 && typeof body.imageBase64 === 'string') {
+      imageList = [{ imageBase64: body.imageBase64, mimeType: body.mimeType }];
     }
 
-    const cleanBase64 = imageBase64.includes(',') ? imageBase64.split(',')[1] : imageBase64;
-    const safeMime = (mimeType && /^image\/(jpeg|jpg|png|webp)$/i.test(mimeType)) ? mimeType : 'image/jpeg';
-    const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+    if (imageList.length === 0) {
+      return res.status(400).json({ error: 'Missing image payload.' });
+    }
 
-    const prompt = `You are a strict verbatim OCR engine for Israeli 5-unit English Bagrut handwritten essays.
-Transcribe the handwritten English essay in the image word-for-word.
+    const imageParts = imageList
+      .filter(item => item && typeof item.imageBase64 === 'string' && item.imageBase64.length > 0)
+      .map(item => {
+        const cleanBase64 = item.imageBase64.includes(',') ? item.imageBase64.split(',')[1] : item.imageBase64;
+        const safeMime = (item.mimeType && /^image\/(jpeg|jpg|png|webp)$/i.test(item.mimeType)) ? item.mimeType : 'image/jpeg';
+        return { inlineData: { mimeType: safeMime, data: cleanBase64 } };
+      });
+
+    if (imageParts.length === 0) {
+      return res.status(400).json({ error: 'Invalid image payload.' });
+    }
+
+    const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+    const isMulti = imageParts.length > 1;
+
+    const prompt = `You are a strict verbatim OCR engine for Israeli English Bagrut handwritten essays.
+${isMulti
+  ? `The images below are ${imageParts.length} consecutive pages of ONE handwritten English essay, in order (page 1, page 2, ...). Transcribe ALL pages in order into a single continuous text.`
+  : 'Transcribe the handwritten English essay in the image word-for-word.'}
 
 CRITICAL RULES:
 1. DO NOT auto-correct, fix, or improve ANY spelling mistakes, grammar mistakes, missing apostrophes (like "dont"), lowercase "i", or punctuation errors.
-2. Preserve paragraph breaks as blank lines (\\n\\n).
+2. Preserve paragraph breaks as blank lines (\\n\\n). When joining pages, continue cleanly without adding page headers like "Page 2".
 3. Ignore crossed-out words.
 4. If a word is completely illegible, write [illegible].
 5. Return ONLY valid JSON in the format: {"text": "..."}`;
@@ -61,10 +83,7 @@ CRITICAL RULES:
           contents: [
             {
               role: 'user',
-              parts: [
-                { text: prompt },
-                { inlineData: { mimeType: safeMime, data: cleanBase64 } }
-              ]
+              parts: [{ text: prompt }, ...imageParts]
             }
           ],
           generationConfig: {
@@ -89,7 +108,10 @@ CRITICAL RULES:
       parsed = { text: raw.trim() };
     }
 
-    return res.status(200).json({ text: (parsed.text || '').trim() });
+    return res.status(200).json({
+      text: (parsed.text || '').trim(),
+      pagesCount: imageParts.length
+    });
   } catch (err) {
     return res.status(500).json({ error: 'OCR processing failed', details: String(err?.message || err) });
   }
